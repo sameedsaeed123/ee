@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | EE Sale - UK's Best Network</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --ee-teal: #007c89;
+            --ee-lime: #dcf300;
+            --ee-dark: #111111;
+        }
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+
+        .contact-hero {
+            background: linear-gradient(135deg, var(--ee-dark) 0%, #1a1a1a 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Abstract Background shapes */
+        .circle-blur {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            background: var(--ee-teal);
+            filter: blur(150px);
+            opacity: 0.2;
+            border-radius: 50%;
+            z-index: 1;
+        }
+
+        .form-input {
+            transition: all 0.3s ease;
+            border: 2px solid #e2e8f0;
+        }
+        .form-input:focus {
+            border-color: var(--ee-teal);
+            box-shadow: 0 0 0 4px rgba(0, 124, 137, 0.1);
+        }
+
+        .support-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.05);
+        }
+        /* Custom Scrollbar */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        :root {
+            --ee-teal: #00A19C;
+            --ee-dark: #111111;
+            --ee-yellow: #FFEB00;
+        }
+
+        body { font-family: 'Inter', sans-serif; overflow-x: hidden; }
+        /* EE Branding */
+        .ee-logo-circle {
+            background-color: var(--ee-yellow);
+            border-radius: 50%;
+            color: var(--ee-dark);
+            transition: transform 0.3s ease;
+        }
+        .ee-logo-circle:hover { transform: rotate(10deg) scale(1.1); }
+
+    </style>
+</head>
+<body>
+<!-- Header -->
+<header class="bg-white shadow-md sticky top-0 z-[100]">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-20">
+            <!-- Logo -->
+            <a href="#" class="flex items-center group">
+                <div class="ee-logo-circle w-12 h-12 flex flex-col items-center justify-center shadow-sm">
+                    <span class="text-xs font-black leading-none">E</span>
+                    <span class="text-xs font-black leading-none">E</span>
+                </div>
+                <span class="ml-3 font-black text-xl tracking-tighter text-gray-900">EE SALE</span>
+            </a>
+            
+            <!-- Updated Navigation: Removed Manage/Rewards/Help Icons -->
+            <nav class="hidden lg:flex items-center space-x-10 h-full">
+                <a href="index.html" class="text-sm font-bold text-gray-600 hover:text-[#00A19C] transition">Home</a>
+                <a href="About.html" class="text-sm font-bold text-gray-600 hover:text-[#00A19C] transition">About Us</a>
+                <a href="Mobile.html" class="text-sm font-bold text-gray-600 hover:text-[#00A19C] transition">Mobile</a>
+                <a href="Broadband.html" class="text-sm font-bold text-gray-600 hover:text-[#00A19C] transition">SIM Only</a>
+                <a href="Contact.html" class="text-sm font-bold text-[#00A19C] border-b-2 border-[#00A19C] py-2">Contact Us</a>
+            </nav>
+            
+            <!-- Mobile Menu Button -->
+            <button id="menu-toggle" class="lg:hidden text-gray-900 text-2xl">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </div>
+</header>
+
+<!-- Mobile Drawer Menu -->
+<div id="mobile-drawer" class="hidden fixed inset-0 bg-white z-[150] lg:hidden flex-col p-6">
+    <div class="flex justify-between items-center mb-10">
+        <div class="ee-logo-circle w-10 h-10 flex flex-col items-center justify-center">
+            <span class="text-[10px] font-bold">E</span>
+            <span class="text-[10px] font-bold">E</span>
+        </div>
+        <button id="close-menu" class="text-3xl">&times;</button>
+    </div>
+    <ul class="space-y-6 text-xl font-bold">
+        <li><a href="index.html" class="text-[#00A19C]">Home</a></li>
+        <li><a href="About.html">About Us</a></li>
+        <li><a href="Mobile.html">Mobile Deals</a></li>
+        <li><a href="Broadband.html">SIM Only</a></li>
+        <li><a href="Contact.html">Contact Us</a></li>
+    </ul>
+</div>
+    <!-- Hero Header -->
+    <section class="contact-hero text-white py-20 relative">
+        <div class="circle-blur -top-20 -left-20"></div>
+        <div class="circle-blur -bottom-20 -right-20"></div>
+
+        <div class="max-w-7xl mx-auto px-6 relative z-10 text-center">
+            <h1 class="text-5xl md:text-7xl font-black uppercase tracking-tighter mb-6 italic">
+                Get in <span class="text-[#dcf300]">Touch</span>
+            </h1>
+            <p class="text-lg text-gray-400 max-w-2xl mx-auto">
+                Need help with your plan, SIM-only, or a new device? Our UK-based team is here to help you 24/7.
+            </p>
+        </div>
+    </section>
+
+    <!-- Contact Options Cards -->
+    <section class="max-w-7xl mx-auto px-6 -mt-16 relative z-20">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            
+            <!-- Card 1: Call -->
+            <div class="bg-white p-8 rounded-[2rem] shadow-xl support-card transition-all duration-300 border border-gray-100">
+                <div class="w-14 h-14 bg-[#dcf300] rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-phone text-2xl text-black"></i>
+                </div>
+                <h3 class="text-xl font-black mb-2">Call Us</h3>
+                <p class="text-gray-500 text-sm mb-4">Free from any EE mobile or landline.</p>
+                <a href="tel:150" class="text-2xl font-black text-[#007c89] hover:underline">150</a>
+                <p class="mt-2 text-xs font-bold text-gray-400 uppercase tracking-widest">Mon - Sun: 8am - 8pm</p>
+            </div>
+
+            <!-- Card 2: Live Chat -->
+            <div class="bg-white p-8 rounded-[2rem] shadow-xl support-card transition-all duration-300 border border-gray-100">
+                <div class="w-14 h-14 bg-[#007c89] rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-comments text-2xl text-white"></i>
+                </div>
+                <h3 class="text-xl font-black mb-2">Live Call</h3>
+                <p class="text-gray-500 text-sm mb-4">Call with our digital assistant or an expert.</p>
+                <button class="bg-black text-white px-6 py-2 rounded-full font-bold hover:bg-[#007c89] transition">Start Call</button>
+                <p class="mt-4 text-xs font-bold text-gray-400 uppercase tracking-widest">Available 24/7</p>
+            </div>
+
+            <!-- Card 3: Stores -->
+            <div class="bg-white p-8 rounded-[2rem] shadow-xl support-card transition-all duration-300 border border-gray-100">
+                <div class="w-14 h-14 bg-black rounded-2xl flex items-center justify-center mb-6">
+                    <i class="fa-solid fa-location-dot text-2xl text-[#dcf300]"></i>
+                </div>
+                <h3 class="text-xl font-black mb-2">Find a Store</h3>
+                <p class="text-gray-500 text-sm mb-4">Visit any of our 600+ stores across the UK.</p>
+                <a href="#" class="inline-flex items-center gap-2 font-black text-[#007c89] group">
+                    Store Finder <i class="fa-solid fa-arrow-right group-hover:translate-x-2 transition"></i>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Main Contact Form Section -->
+    <section class="max-w-7xl mx-auto px-6 py-24">
+        <div class="bg-white rounded-[3rem] shadow-2xl overflow-hidden flex flex-col lg:flex-row border border-gray-50">
+            
+            <!-- Left: Form -->
+            <div class="lg:w-3/5 p-8 md:p-16">
+                <h2 class="text-4xl font-black mb-8 italic uppercase tracking-tighter">Send us a <span class="text-[#007c89]">Message</span></h2>
+                
+                <form class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-black uppercase tracking-widest text-gray-400 mb-2">Full Name</label>
+                            <input type="text" placeholder="John Doe" class="form-input w-full rounded-2xl px-6 py-4 bg-gray-50 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-black uppercase tracking-widest text-gray-400 mb-2">Email Address</label>
+                            <input type="email" placeholder="john@example.com" class="form-input w-full rounded-2xl px-6 py-4 bg-gray-50 outline-none">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-black uppercase tracking-widest text-gray-400 mb-2">Subject</label>
+                        <select class="form-input w-full rounded-2xl px-6 py-4 bg-gray-50 outline-none appearance-none">
+                            <option>Mobile Sales Query</option>
+                            <option>SIM Only Support</option>
+                            <option>Billing & Payments</option>
+                            <option>Technical Issue</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-black uppercase tracking-widest text-gray-400 mb-2">How can we help?</label>
+                        <textarea rows="5" placeholder="Tell us more about your query..." class="form-input w-full rounded-2xl px-6 py-4 bg-gray-50 outline-none"></textarea>
+                    </div>
+
+                    <button class="bg-[#007c89] text-white w-full md:w-auto px-12 py-4 rounded-2xl font-black uppercase hover:bg-black transition-all shadow-lg hover:shadow-[#007c89]/20">
+                        Send Message
+                    </button>
+                </form>
+            </div>
+
+            <!-- Right: Image/Details -->
+            <div class="lg:w-2/5 bg-[#007c89] p-12 text-white flex flex-col justify-between relative">
+                <div class="relative z-10">
+                    <h3 class="text-3xl font-black mb-6 uppercase">Other ways to reach us</h3>
+                    
+                    <ul class="space-y-8">
+                        <li class="flex gap-4">
+                            <div class="text-[#dcf300] text-xl"><i class="fa-solid fa-envelope"></i></div>
+                            <div>
+                                <p class="font-bold">Email Support</p>
+                                <p class="text-teal-50 opacity-80">support@ee-sales.co.uk</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-4">
+                            <div class="text-[#dcf300] text-xl"><i class="fa-brands fa-x-twitter"></i></div>
+                            <div>
+                                <p class="font-bold">Social Support</p>
+                                <p class="text-teal-50 opacity-80">@EE_Help (24/7 Response)</p>
+                            </div>
+                        </li>
+                        <li class="flex gap-4">
+                            <div class="text-[#dcf300] text-xl"><i class="fa-solid fa-headset"></i></div>
+                            <div>
+                                <p class="font-bold">Headquarters</p>
+                                <p class="text-teal-50 opacity-80">BT Group, One Braham, Braham Street, London E1 8EE</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Abstract shape in right column -->
+                <div class="absolute bottom-0 right-0 w-64 h-64 bg-black/10 rounded-tl-full pointer-events-none"></div>
+                
+                <div class="mt-12 pt-8 border-t border-white/20 relative z-10">
+                    <p class="text-sm font-medium italic opacity-80">
+                        "Voted UK's No.1 network for customer service 2024."
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="max-w-5xl mx-auto px-6 pb-24">
+        <h2 class="text-3xl font-black text-center mb-12 uppercase italic">Quick <span class="text-[#007c89]">Help</span></h2>
+        
+        <div class="space-y-4">
+            <!-- FAQ 1 -->
+            <details class="group bg-white rounded-3xl p-6 border border-gray-100 cursor-pointer">
+                <summary class="flex justify-between items-center font-bold text-lg list-none">
+                    How do I track my order?
+                    <span class="text-[#007c89] group-open:rotate-180 transition-transform"><i class="fa-solid fa-chevron-down"></i></span>
+                </summary>
+                <p class="mt-4 text-gray-600">You can track your order using the link sent to your email or via the 'My EE' app under the orders section.</p>
+            </details>
+
+            <!-- FAQ 2 -->
+            <details class="group bg-white rounded-3xl p-6 border border-gray-100 cursor-pointer">
+                <summary class="flex justify-between items-center font-bold text-lg list-none">
+                    How can I upgrade my plan?
+                    <span class="text-[#007c89] group-open:rotate-180 transition-transform"><i class="fa-solid fa-chevron-down"></i></span>
+                </summary>
+                <p class="mt-4 text-gray-600">Login to your account or call 150 from your EE phone to check your upgrade eligibility and current deals.</p>
+            </details>
+
+            <!-- FAQ 3 -->
+            <details class="group bg-white rounded-3xl p-6 border border-gray-100 cursor-pointer">
+                <summary class="flex justify-between items-center font-bold text-lg list-none">
+                    What if my data is not working?
+                    <span class="text-[#007c89] group-open:rotate-180 transition-transform"><i class="fa-solid fa-chevron-down"></i></span>
+                </summary>
+                <p class="mt-4 text-gray-600">Check your local network status on our status page. If there are no issues, restart your router or contact our tech team.</p>
+            </details>
+        </div>
+    </section>
+<!-- NEW GRADIENT FOOTER WITH NEWS SELECTOR -->
+<footer class="bg-gradient-to-br from-[#00A19C] via-[#007B78] to-[#111111] text-white pt-24 pb-12 px-6">
+        <div class="max-w-7xl mx-auto">
+            
+            <!-- CTA SECTION - SWITCH TO EE BROADBAND -->
+            <div class="bg-white/10 backdrop-blur-md p-8 md:p-12 rounded-[2rem] border border-white/10 mb-20 flex flex-col lg:flex-row items-center justify-between gap-8">
+                <div class="text-center lg:text-left flex-1">
+                    <h3 class="text-4xl md:text-5xl font-black italic uppercase mb-4 leading-tight">SWITCH TO EE SIM ONLY</h3>
+                    <p class="text-teal-50 opacity-90 text-lg">More people are choosing EE. Join the UK's best network with flexible 30-day rolling contracts.</p>
+                </div>
+                <div class="flex flex-col sm:flex-row w-full lg:w-auto gap-4">
+                    <a href="tel:+000000" class="cta-button bg-white text-[#00A19C] px-10 py-5 rounded-full font-black uppercase hover:text-white text-center relative z-10">Call Now</a>
+                    <a href="Broadband.html" class="bg-transparent border-2 border-white text-white px-10 py-5 rounded-full font-black uppercase hover:bg-white hover:text-[#00A19C] transition text-center">Explore SIM Deals</a>
+                </div>
+            </div>
+
+            <!-- FOOTER LINKS GRID -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-12 mb-20">
+                <!-- LOGO & ABOUT -->
+                <div class="lg:col-span-2">
+                    <div class="ee-logo-circle w-14 h-14 flex flex-col items-center justify-center mb-8 shadow-xl">
+                        <span class="text-xs font-black">E</span>
+                        <span class="text-xs font-black">E</span>
+                    </div>
+                    <p class="text-teal-50 leading-relaxed max-w-xs opacity-70">
+                        We are the UK’s best network, providing award-winning mobile and broadband services across the country.
+                    </p>
+                </div>
+
+                <!-- Column 1 -->
+                <div>
+                    <h4 class="font-black text-lg mb-8 uppercase tracking-widest text-yellow-300">Help</h4>
+                    <ul class="space-y-4 opacity-80 font-medium">
+                        <li><a href="index.html" class="hover:text-yellow-300 transition">Home</a></li>
+                        <li><a href="About.html" class="hover:text-yellow-300 transition">About Us</a></li>
+                        <li><a href="Mobile.html" class="hover:text-yellow-300 transition">Mobile</a></li>
+                        <li><a href="Broadband.html" class="hover:text-yellow-300 transition">SIM Only</a></li>
+                        <li><a href="Contact.html" class="hover:text-yellow-300 transition">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Us -->
+                <div>
+                    <h4 class="font-black text-lg mb-8 uppercase tracking-widest text-yellow-300">Contact</h4>
+                    <a href="tel:+000000" class="inline-block bg-yellow-300 text-black px-6 py-3 rounded-full font-black hover:bg-white transition">Call Now</a>
+                </div>
+            </div>
+
+            <!-- COPYRIGHT -->
+            <div class="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center text-teal-50 text-sm gap-6 opacity-60">
+                <p>&copy; 2026 Growlatics. Inspired by EE branding.</p>
+                <div class="flex space-x-8">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms & Conditions</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const closeMenu = document.getElementById('close-menu');
+        const mobileDrawer = document.getElementById('mobile-drawer');
+
+        menuToggle.addEventListener('click', () => {
+            mobileDrawer.classList.remove('hidden');
+            mobileDrawer.classList.add('flex');
+        });
+
+        closeMenu.addEventListener('click', () => {
+            mobileDrawer.classList.add('hidden');
+            mobileDrawer.classList.remove('flex');
+        });
+
+        // Close menu when clicking outside
+        mobileDrawer.addEventListener('click', (e) => {
+            if (e.target === mobileDrawer) {
+                mobileDrawer.classList.add('hidden');
+                mobileDrawer.classList.remove('flex');
+            }
+        });
+    </script>
+</body>
+</html>

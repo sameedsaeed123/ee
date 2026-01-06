@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mobile - EE Sale | Connecting the UK</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --ee-teal: #007c89; 
+            --ee-dark: #111111;
+            --ee-yellow: #FFEB00;
+        }
+
+        body { font-family: 'Inter', sans-serif; overflow-x: hidden; background-color: #fff; }
+
+        .ee-logo-circle {
+            background-color: var(--ee-yellow);
+            border-radius: 50%;
+            color: var(--ee-dark);
+            transition: transform 0.3s ease;
+        }
+        .ee-logo-circle:hover { transform: rotate(10deg) scale(1.1); }
+
+        .hero-bg {
+            background-color: #007c89;
+            background-image: radial-gradient(circle at 75% 50%, rgba(255,255,255,0.2) 0%, transparent 50%);
+            position: relative;
+        }
+        
+        .hero-bg::before {
+            content: "";
+            position: absolute;
+            top: 0; right: 0; bottom: 0; left: 0;
+            background: radial-gradient(circle at 75% 50%, rgba(255,255,255,0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        #mobile-drawer {
+            transform: translateX(100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        #mobile-drawer.active {
+            transform: translateX(0);
+        }
+        .ee-yellow { background-color: #E7F300; }
+        .ee-teal { background-color: #009292; }
+    </style>
+</head>
+<body class="bg-white">
+
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-[100]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="#" class="flex items-center group">
+                    <div class="ee-logo-circle w-10 h-10 flex flex-col items-center justify-center shadow-sm">
+                        <span class="text-[10px] font-black leading-none">E</span>
+                        <span class="text-[10px] font-black leading-none">E</span>
+                    </div>
+                    <span class="ml-3 font-black text-xl tracking-tighter text-gray-900">EE SALE</span>
+                </a>
+                
+                <nav class="hidden lg:flex items-center space-x-10 h-full">
+                    <a href="index.html" class="text-sm font-bold text-gray-600 hover:text-[#00A19C] transition">Home</a>
+                    <a href="About.html" class="text-sm font-bold text-gray-600 hover:text-[#00A19C] transition">About Us</a>
+                    <a href="Mobile.html" class="text-sm font-bold text-[#00A19C] border-b-2 border-[#00A19C] py-2">Mobile</a>
+                    <a href="Broadband.html" class="text-sm font-bold text-gray-600 hover:text-[#00A19C] transition">SIM Only</a>
+                    <a href="Contact.html" class="text-sm font-bold text-gray-600 hover:text-[#00A19C] transition">Contact Us</a>
+                </nav>
+                
+                <button id="menu-toggle" class="lg:hidden text-gray-900 text-2xl">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" class="fixed inset-0 bg-white z-[150] lg:hidden flex flex-col p-6">
+        <div class="flex justify-between items-center mb-10">
+            <div class="ee-logo-circle w-10 h-10 flex flex-col items-center justify-center">
+                <span class="text-[10px] font-bold">E</span>
+                <span class="text-[10px] font-bold">E</span>
+            </div>
+            <button id="close-menu" class="text-3xl">&times;</button>
+        </div>
+        <ul class="space-y-6 text-xl font-bold">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="About.html" class="text-[#00A19C]">About Us</a></li>
+            <li><a href="Mobile.html">Mobile Deals</a></li>
+            <li><a href="Broadband.html">SIM Only</a></li>
+            <li><a href="Contact.html">Contact Us</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Hero Section -->
+    <section class="hero-bg relative w-full min-h-[500px] flex items-center overflow-hidden px-6 md:px-20 py-12">
+        <div class="container mx-auto flex flex-col md:flex-row items-center justify-between relative z-10">
+            <div class="w-full md:w-1/2 text-white">
+                <h1 class="text-4xl md:text-6xl font-black uppercase leading-[1.1] tracking-tight">
+                    Save up to £432 <br>
+                    on Galaxy A55 5G
+                </h1>
+                <p class="mt-5 text-sm md:text-base font-medium opacity-90">
+                    Grab a deal on selected plans on the UK's best network.
+                </p>
+                <div class="mt-8 flex flex-wrap gap-4">
+                    <a href="#" class="bg-white text-black font-bold py-3 px-8 rounded-full hover:bg-gray-100 transition duration-200">
+                        Buy Galaxy A55 5G
+                    </a>
+                    <a href="#" class="border-2 border-white text-white font-bold py-3 px-8 rounded-full hover:bg-white/10 transition duration-200">
+                        Call Now  to upgrade
+                    </a>
+                </div>
+            </div>
+
+            <div class="w-full md:w-1/2 flex justify-center md:justify-end mt-12 md:mt-0">
+                <img src="./assests/Galxy_a55-removebg-preview.png" 
+                     alt="Samsung Galaxy A55" 
+                     class="max-w-[300px] md:max-w-[450px] drop-shadow-2xl">
+            </div>
+        </div>
+    </section>
+
+    <!-- Yellow Upgrade Banner -->
+    <div class="bg-[#dcf300] py-4 px-6 flex flex-col md:flex-row items-center justify-center gap-6">
+        <div class="flex items-center gap-3 text-sm md:text-base">
+            <div class="border-2 border-black rounded-full w-6 h-6 flex items-center justify-center">
+                <i class="fa-solid fa-arrow-up text-[10px] text-black"></i>
+            </div>
+            <p class="font-bold text-gray-900 leading-tight">
+                Looking to upgrade? <span class="font-normal opacity-90">Call Now and start your upgrade today.</span>
+            </p>
+        </div>
+        <button class="bg-black text-white font-bold py-2 px-8 rounded-full hover:bg-gray-800 transition duration-200 text-sm">
+            Call Now
+        </button>
+    </div>
+
+    <div class="max-w-7xl mx-auto px-6 py-12">
+        <!-- Top Navigation Tabs -->
+        <div class="flex border-b border-gray-200 mb-6">
+            <button class="px-6 py-2 font-bold text-sm border-b-2 border-black">Mobile phones</button>
+        </div>
+
+        <div class="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6 mb-12">
+
+            <!-- Existing Customer Discount Banner -->
+            <div class="ee-yellow p-4 rounded-xl flex items-center justify-between w-full lg:w-96 shadow-sm">
+                <div class="pr-4">
+                    <p class="text-[13px] font-bold leading-tight">Already with EE? Save up to £10 on selected additional SIMs.</p>
+                </div>
+                <label class="relative inline-flex items-center cursor-pointer">
+                    <input type="checkbox" value="" class="sr-only peer">
+                    <div class="w-11 h-6 bg-white peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-black after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all"></div>
+                </label>
+            </div>
+        </div>
+
+        <!-- Product Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-8 gap-y-16">
+            
+            <!-- Card 1: iPhone -->
+            <div class="flex flex-col">
+                <div class="aspect-square flex items-center justify-center mb-4 relative">
+                    <img src="https://store.storeimages.cdn-apple.com/4668/as-images.apple.com/is/iphone-16-pro-finish-select-202409-6-3inch-blacktitanium?wid=5120&hei=2880&fmt=p-jpg&qlt=80&.v=1722547000210" class="max-h-full object-contain" alt="iPhone 16 Pro">
+                </div>
+                <h3 class="font-bold text-lg">iPhone 16 Pro</h3>
+                <p class="text-sm text-gray-600">From <span class="font-bold text-black">£55.29</span> a month</p>
+                <p class="text-sm text-gray-600">and <span class="font-bold text-black">£30</span> upfront</p>
+                <button class="mt-4 ee-yellow py-2 rounded-md font-bold text-sm w-full">Save up to £72</button>
+            </div>
+
+            <!-- Card 2: Samsung S24 -->
+            <div class="flex flex-col">
+                <div class="aspect-square flex items-center justify-center mb-4 relative">
+                    <img src="https://store.storeimages.cdn-apple.com/4668/as-images.apple.com/is/iphone-15-finish-select-202309-6-1inch-blue?wid=5120&hei=2880&fmt=p-jpg&qlt=80&.v=1692923777972" class="max-h-full object-contain" alt="Samsung Galaxy S24">
+                    <div class="absolute bottom-4 right-0 bg-[#00A1A1] text-white p-2 rounded-sm text-[8px] font-bold leading-tight uppercase w-20 text-center border border-white">
+                        Prepaid Mastercard £180
+                    </div>
+                </div>
+                <h3 class="font-bold text-lg">Samsung Galaxy S24</h3>
+                <p class="text-sm text-gray-600">From <span class="font-bold text-black">£36.80</span> a month</p>
+                <p class="text-sm text-gray-600">and <span class="font-bold text-black">£30</span> upfront</p>
+                <button class="mt-4 ee-yellow py-2 rounded-md font-bold text-sm w-full">Save £648 + cashback</button>
+            </div>
+
+            <!-- Card 3: Pixel 9 -->
+            <div class="flex flex-col">
+                <div class="aspect-square flex items-center justify-center mb-4 relative">
+                    <img src="https://store.storeimages.cdn-apple.com/4668/as-images.apple.com/is/iphone-15-finish-select-202309-6-1inch-blue?wid=5120&hei=2880&fmt=p-jpg&qlt=80&.v=1692923777972" class="max-h-full object-contain" alt="Google Pixel 9">
+                </div>
+                <h3 class="font-bold text-lg">Google Pixel 9</h3>
+                <p class="text-sm text-gray-600">From <span class="font-bold text-black">£47.39</span> a month</p>
+                <p class="text-sm text-gray-600">and <span class="font-bold text-black">£30</span> upfront</p>
+                <button class="mt-4 ee-teal text-white py-2 rounded-md font-bold text-sm w-full">Claim Pixel Buds worth £129</button>
+            </div>
+
+            <!-- Card 4: iPhone 15 -->
+            <div class="flex flex-col">
+                <div class="aspect-square flex items-center justify-center mb-4 relative">
+                    <img src="https://store.storeimages.cdn-apple.com/4668/as-images.apple.com/is/iphone-15-finish-select-202309-6-1inch-blue?wid=5120&hei=2880&fmt=p-jpg&qlt=80&.v=1692923777972" class="max-h-full object-contain" alt="iPhone 15">
+                </div>
+                <h3 class="font-bold text-lg">iPhone 15</h3>
+                <p class="text-sm text-gray-600">From <span class="font-bold text-black">£42.22</span> a month</p>
+                <p class="text-sm text-gray-600">and <span class="font-bold text-black">£30</span> upfront</p>
+                <button class="mt-4 ee-yellow py-2 rounded-md font-bold text-sm w-full">Save up to £288</button>
+            </div>
+        </div>
+
+         <!-- Product Grid -->
+         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-8 gap-y-16">
+            
+            <!-- Card 1: iPhone -->
+            <div class="flex flex-col">
+                <div class="aspect-square flex items-center justify-center mb-4 relative">
+                    <img src="https://store.storeimages.cdn-apple.com/4668/as-images.apple.com/is/iphone-16-pro-finish-select-202409-6-3inch-blacktitanium?wid=5120&hei=2880&fmt=p-jpg&qlt=80&.v=1722547000210" class="max-h-full object-contain" alt="iPhone 16 Pro">
+                </div>
+                <h3 class="font-bold text-lg">iPhone 16 Pro</h3>
+                <p class="text-sm text-gray-600">From <span class="font-bold text-black">£55.29</span> a month</p>
+                <p class="text-sm text-gray-600">and <span class="font-bold text-black">£30</span> upfront</p>
+                <button class="mt-4 ee-yellow py-2 rounded-md font-bold text-sm w-full">Save up to £72</button>
+            </div>
+
+            <!-- Card 2: Samsung S24 -->
+            <div class="flex flex-col">
+                <div class="aspect-square flex items-center justify-center mb-4 relative">
+                    <img src="https://store.storeimages.cdn-apple.com/4668/as-images.apple.com/is/iphone-15-finish-select-202309-6-1inch-blue?wid=5120&hei=2880&fmt=p-jpg&qlt=80&.v=1692923777972" class="max-h-full object-contain" alt="Samsung Galaxy S24">
+                    <div class="absolute bottom-4 right-0 bg-[#00A1A1] text-white p-2 rounded-sm text-[8px] font-bold leading-tight uppercase w-20 text-center border border-white">
+                        Prepaid Mastercard £180
+                    </div>
+                </div>
+                <h3 class="font-bold text-lg">Samsung Galaxy S24</h3>
+                <p class="text-sm text-gray-600">From <span class="font-bold text-black">£36.80</span> a month</p>
+                <p class="text-sm text-gray-600">and <span class="font-bold text-black">£30</span> upfront</p>
+                <button class="mt-4 ee-yellow py-2 rounded-md font-bold text-sm w-full">Save £648 + cashback</button>
+            </div>
+
+            <!-- Card 3: Pixel 9 -->
+            <div class="flex flex-col">
+                <div class="aspect-square flex items-center justify-center mb-4 relative">
+                    <img src="https://store.storeimages.cdn-apple.com/4668/as-images.apple.com/is/iphone-15-finish-select-202309-6-1inch-blue?wid=5120&hei=2880&fmt=p-jpg&qlt=80&.v=1692923777972" class="max-h-full object-contain" alt="Google Pixel 9">
+                </div>
+                <h3 class="font-bold text-lg">Google Pixel 9</h3>
+                <p class="text-sm text-gray-600">From <span class="font-bold text-black">£47.39</span> a month</p>
+                <p class="text-sm text-gray-600">and <span class="font-bold text-black">£30</span> upfront</p>
+                <button class="mt-4 ee-teal text-white py-2 rounded-md font-bold text-sm w-full">Claim Pixel Buds worth £129</button>
+            </div>
+
+            <!-- Card 4: iPhone 15 -->
+            <div class="flex flex-col">
+                <div class="aspect-square flex items-center justify-center mb-4 relative">
+                    <img src="https://store.storeimages.cdn-apple.com/4668/as-images.apple.com/is/iphone-15-finish-select-202309-6-1inch-blue?wid=5120&hei=2880&fmt=p-jpg&qlt=80&.v=1692923777972" class="max-h-full object-contain" alt="iPhone 15">
+                </div>
+                <h3 class="font-bold text-lg">iPhone 15</h3>
+                <p class="text-sm text-gray-600">From <span class="font-bold text-black">£42.22</span> a month</p>
+                <p class="text-sm text-gray-600">and <span class="font-bold text-black">£30</span> upfront</p>
+                <button class="mt-4 ee-yellow py-2 rounded-md font-bold text-sm w-full">Save up to £288</button>
+            </div>
+        </div>
+
+         <!-- Product Grid -->
+         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-8 gap-y-16">
+            
+            <!-- Card 1: iPhone -->
+            <div class="flex flex-col">
+                <div class="aspect-square flex items-center justify-center mb-4 relative">
+                    <img src="https://store.storeimages.cdn-apple.com/4668/as-images.apple.com/is/iphone-16-pro-finish-select-202409-6-3inch-blacktitanium?wid=5120&hei=2880&fmt=p-jpg&qlt=80&.v=1722547000210" class="max-h-full object-contain" alt="iPhone 16 Pro">
+                </div>
+                <h3 class="font-bold text-lg">iPhone 16 Pro</h3>
+                <p class="text-sm text-gray-600">From <span class="font-bold text-black">£55.29</span> a month</p>
+                <p class="text-sm text-gray-600">and <span class="font-bold text-black">£30</span> upfront</p>
+                <button class="mt-4 ee-yellow py-2 rounded-md font-bold text-sm w-full">Save up to £72</button>
+            </div>
+
+            <!-- Card 2: Samsung S24 -->
+            <div class="flex flex-col">
+                <div class="aspect-square flex items-center justify-center mb-4 relative">
+                    <img src="https://store.storeimages.cdn-apple.com/4668/as-images.apple.com/is/iphone-15-finish-select-202309-6-1inch-blue?wid=5120&hei=2880&fmt=p-jpg&qlt=80&.v=1692923777972" class="max-h-full object-contain" alt="Samsung Galaxy S24">
+                    <div class="absolute bottom-4 right-0 bg-[#00A1A1] text-white p-2 rounded-sm text-[8px] font-bold leading-tight uppercase w-20 text-center border border-white">
+                        Prepaid Mastercard £180
+                    </div>
+                </div>
+                <h3 class="font-bold text-lg">Samsung Galaxy S24</h3>
+                <p class="text-sm text-gray-600">From <span class="font-bold text-black">£36.80</span> a month</p>
+                <p class="text-sm text-gray-600">and <span class="font-bold text-black">£30</span> upfront</p>
+                <button class="mt-4 ee-yellow py-2 rounded-md font-bold text-sm w-full">Save £648 + cashback</button>
+            </div>
+
+            <!-- Card 3: Pixel 9 -->
+            <div class="flex flex-col">
+                <div class="aspect-square flex items-center justify-center mb-4 relative">
+                    <img src="https://store.storeimages.cdn-apple.com/4668/as-images.apple.com/is/iphone-15-finish-select-202309-6-1inch-blue?wid=5120&hei=2880&fmt=p-jpg&qlt=80&.v=1692923777972" class="max-h-full object-contain" alt="Google Pixel 9">
+                </div>
+                <h3 class="font-bold text-lg">Google Pixel 9</h3>
+                <p class="text-sm text-gray-600">From <span class="font-bold text-black">£47.39</span> a month</p>
+                <p class="text-sm text-gray-600">and <span class="font-bold text-black">£30</span> upfront</p>
+                <button class="mt-4 ee-teal text-white py-2 rounded-md font-bold text-sm w-full">Claim Pixel Buds worth £129</button>
+            </div>
+
+            <!-- Card 4: iPhone 15 -->
+            <div class="flex flex-col">
+                <div class="aspect-square flex items-center justify-center mb-4 relative">
+                    <img src="https://store.storeimages.cdn-apple.com/4668/as-images.apple.com/is/iphone-15-finish-select-202309-6-1inch-blue?wid=5120&hei=2880&fmt=p-jpg&qlt=80&.v=1692923777972" class="max-h-full object-contain" alt="iPhone 15">
+                </div>
+                <h3 class="font-bold text-lg">iPhone 15</h3>
+                <p class="text-sm text-gray-600">From <span class="font-bold text-black">£42.22</span> a month</p>
+                <p class="text-sm text-gray-600">and <span class="font-bold text-black">£30</span> upfront</p>
+                <button class="mt-4 ee-yellow py-2 rounded-md font-bold text-sm w-full">Save up to £288</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Better off with EE Section -->
+    <section class="max-w-7xl mx-auto px-6 py-16 bg-white font-sans text-[#111111]">
+        <div class="mb-10">
+          <h2 class="text-3xl md:text-4xl font-black mb-2">Better off with EE</h2>
+          <p class="text-lg font-medium text-gray-700">Enjoy amazing perks on all your favourite tech.</p>
+        </div>
+      
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="flex flex-col">
+            <div class="overflow-hidden rounded-2xl mb-4 aspect-video">
+              <img src="https://images.unsplash.com/photo-1540039155733-5bb30b53aa14?auto=format&fit=crop&q=80&w=800" alt="Concert" class="w-full h-full object-cover">
+            </div>
+            <span class="text-sm font-medium text-gray-500 mb-1">Mobile</span>
+            <h3 class="text-xl font-black mb-3">UK's best network</h3>
+            <p class="text-sm text-gray-700 leading-relaxed">Unrivalled reliability and unbeatable 5G for 12 years in a row.</p>
+          </div>
+      
+          <div class="flex flex-col">
+            <div class="overflow-hidden rounded-2xl mb-4 aspect-video bg-black flex items-center justify-center p-6">
+              <div class="text-center border-2 border-teal-400 p-2 rounded-lg">
+                <span class="text-white font-black text-xs uppercase tracking-widest">Online Safety</span>
+              </div>
+            </div>
+            <span class="text-sm font-medium text-gray-500 mb-1">Mobile</span>
+            <h3 class="text-xl font-black mb-3">Child safety online</h3>
+            <p class="text-sm text-gray-700 leading-relaxed">Useful online safety tips for parents in partnership with Internet Matters.</p>
+          </div>
+      
+          <div class="flex flex-col">
+            <div class="overflow-hidden rounded-2xl mb-4 aspect-video">
+              <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=80&w=800" alt="Stay Connected" class="w-full h-full object-cover">
+            </div>
+            <span class="text-sm font-medium text-gray-500 mb-1">Mobile</span>
+            <h3 class="text-xl font-black mb-3">Stay Connected Data</h3>
+            <p class="text-sm text-gray-700 leading-relaxed">Always stay connected with back-up data for essential apps like WhatsApp.</p>
+          </div>
+      
+          <div class="flex flex-col">
+            <div class="overflow-hidden rounded-2xl mb-4 aspect-video">
+              <img src="https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?auto=format&fit=crop&q=80&w=800" alt="Entertainment" class="w-full h-full object-cover">
+            </div>
+            <span class="text-sm font-medium text-gray-500 mb-1">Inclusives</span>
+            <h3 class="text-xl font-black mb-3">Get Inclusives</h3>
+            <p class="text-sm text-gray-700 leading-relaxed">Choose extras like Netflix, Apple Music or TNT Sports included in your plan.</p>
+          </div>
+        </div>
+    </section>
+
+    <!-- NEW GRADIENT FOOTER WITH NEWS SELECTOR -->
+   <footer class="bg-gradient-to-br from-[#00A19C] via-[#007B78] to-[#111111] text-white pt-24 pb-12 px-6">
+        <div class="max-w-7xl mx-auto">
+            
+            <!-- CTA SECTION - SWITCH TO EE BROADBAND -->
+            <div class="bg-white/10 backdrop-blur-md p-8 md:p-12 rounded-[2rem] border border-white/10 mb-20 flex flex-col lg:flex-row items-center justify-between gap-8">
+                <div class="text-center lg:text-left flex-1">
+                    <h3 class="text-4xl md:text-5xl font-black italic uppercase mb-4 leading-tight">SWITCH TO EE SIM ONLY</h3>
+                    <p class="text-teal-50 opacity-90 text-lg">More people are choosing EE. Join the UK's best network with flexible 30-day rolling contracts.</p>
+                </div>
+                <div class="flex flex-col sm:flex-row w-full lg:w-auto gap-4">
+                    <a href="tel:+000000" class="cta-button bg-white text-[#00A19C] px-10 py-5 rounded-full font-black uppercase hover:text-white text-center relative z-10">Call Now</a>
+                    <a href="Broadband.html" class="bg-transparent border-2 border-white text-white px-10 py-5 rounded-full font-black uppercase hover:bg-white hover:text-[#00A19C] transition text-center">Explore SIM Deals</a>
+                </div>
+            </div>
+
+            <!-- FOOTER LINKS GRID -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-12 mb-20">
+                <!-- LOGO & ABOUT -->
+                <div class="lg:col-span-2">
+                    <div class="ee-logo-circle w-14 h-14 flex flex-col items-center justify-center mb-8 shadow-xl">
+                        <span class="text-xs font-black">E</span>
+                        <span class="text-xs font-black">E</span>
+                    </div>
+                    <p class="text-teal-50 leading-relaxed max-w-xs opacity-70">
+                        We are the UK’s best network, providing award-winning mobile and broadband services across the country.
+                    </p>
+                </div>
+
+                <!-- Column 1 -->
+                <div>
+                    <h4 class="font-black text-lg mb-8 uppercase tracking-widest text-yellow-300">Help</h4>
+                    <ul class="space-y-4 opacity-80 font-medium">
+                        <li><a href="index.html" class="hover:text-yellow-300 transition">Home</a></li>
+                        <li><a href="About.html" class="hover:text-yellow-300 transition">About Us</a></li>
+                        <li><a href="Mobile.html" class="hover:text-yellow-300 transition">Mobile</a></li>
+                        <li><a href="Broadband.html" class="hover:text-yellow-300 transition">SIM Only</a></li>
+                        <li><a href="Contact.html" class="hover:text-yellow-300 transition">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Us -->
+                <div>
+                    <h4 class="font-black text-lg mb-8 uppercase tracking-widest text-yellow-300">Contact</h4>
+                    <a href="tel:+000000" class="inline-block bg-yellow-300 text-black px-6 py-3 rounded-full font-black hover:bg-white transition">Call Now</a>
+                </div>
+            </div>
+
+            <!-- COPYRIGHT -->
+            <div class="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center text-teal-50 text-sm gap-6 opacity-60">
+                <p>&copy; 2026 Growlatics. Inspired by EE branding.</p>
+                <div class="flex space-x-8">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms & Conditions</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const menuToggle = document.getElementById('menu-toggle');
+        const closeMenu = document.getElementById('close-menu');
+        const drawer = document.getElementById('mobile-drawer');
+
+        menuToggle.addEventListener('click', () => {
+            drawer.classList.add('active');
+        });
+
+        closeMenu.addEventListener('click', () => {
+            drawer.classList.remove('active');
+        });
+    </script>
+</body>
+</html>

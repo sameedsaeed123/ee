@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us - EE Sale | Connecting the UK</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --ee-teal: #00A19C;
+            --ee-dark: #111111;
+            --ee-yellow: #FFEB00;
+        }
+
+        body { font-family: 'Inter', sans-serif; overflow-x: hidden; background-color: #fff; }
+
+        /* EE Branding */
+        .ee-logo-circle {
+            background-color: var(--ee-yellow);
+            border-radius: 50%;
+            color: var(--ee-dark);
+            transition: transform 0.3s ease;
+        }
+        .ee-logo-circle:hover { transform: rotate(10deg) scale(1.1); }
+
+        /* Animations */
+        .hero-section {
+            background: linear-gradient(135deg, var(--ee-teal) 0%, #007B78 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: moveGrid 20s linear infinite;
+        }
+
+        @keyframes moveGrid {
+            from { transform: translate(0, 0); }
+            to { transform: translate(50px, 50px); }
+        }
+
+        .hover-scale { transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); }
+        .hover-scale:hover { transform: translateY(-8px) scale(1.02); }
+
+        /* Mobile Menu Drawer */
+        #mobile-drawer {
+            transition: transform 0.4s ease-in-out;
+            transform: translateX(100%);
+        }
+        #mobile-drawer.open { transform: translateX(0); }
+
+        .stat-card {
+            border-left: 4px solid var(--ee-yellow);
+        }
+
+        /* Carousel specific styles */
+        .carousel-text-animate {
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+    </style>
+</head>
+<body class="bg-white">
+
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-[100]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="index.html" class="flex items-center group">
+                    <div class="ee-logo-circle w-12 h-12 flex flex-col items-center justify-center shadow-sm">
+                        <span class="text-xs font-black leading-none">E</span>
+                        <span class="text-xs font-black leading-none">E</span>
+                    </div>
+                    <span class="ml-3 font-black text-xl tracking-tighter text-gray-900">EE SALE</span>
+                </a>
+                
+                <nav class="hidden lg:flex items-center space-x-10 h-full">
+                    <a href="index.html" class="text-sm font-bold text-gray-600 hover:text-[#00A19C] transition">Home</a>
+                    <a href="About.html" class="text-sm font-bold text-[#00A19C] border-b-2 border-[#00A19C] py-2">About Us</a>
+                    <a href="Mobile.html" class="text-sm font-bold text-gray-600 hover:text-[#00A19C] transition">Mobile</a>
+                    <a href="Broadband.html" class="text-sm font-bold text-gray-600 hover:text-[#00A19C] transition">SIM Only</a>
+                    <a href="Contact.html" class="text-sm font-bold text-gray-600 hover:text-[#00A19C] transition">Contact Us</a>
+                </nav>
+                
+                <button id="menu-toggle" class="lg:hidden text-gray-900 text-2xl">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" class="fixed inset-0 bg-white z-[150] lg:hidden flex flex-col p-6">
+        <div class="flex justify-between items-center mb-10">
+            <div class="ee-logo-circle w-10 h-10 flex flex-col items-center justify-center">
+                <span class="text-[10px] font-bold">E</span>
+                <span class="text-[10px] font-bold">E</span>
+            </div>
+            <button id="close-menu" class="text-3xl">&times;</button>
+        </div>
+        <ul class="space-y-6 text-xl font-bold">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="#" class="text-[#00A19C]">About Us</a></li>
+            <li><a href="#">Mobile Deals</a></li>
+            <li><a href="#">SIM Only</a></li>
+            <li><a href="#">Contact Us</a></li>
+        </ul>
+    </div>
+
+    <!-- About Hero -->
+    <section class="hero-section py-24 lg:py-40">
+        <div class="max-w-7xl mx-auto px-6 relative z-10">
+            <div class="max-w-3xl">
+                <span class="bg-yellow-400 text-black px-4 py-1 rounded-md font-black text-sm uppercase mb-6 inline-block">Established 2012</span>
+                <h1 class="text-5xl md:text-7xl lg:text-8xl font-black text-white mb-8 leading-none tracking-tighter uppercase italic">
+                    WE ARE <br><span class="text-yellow-300">ONE STEP AHEAD</span>
+                </h1>
+                <p class="text-xl md:text-2xl text-white/90 font-medium leading-relaxed">
+                    As the UK's most reliable network, we don't just connect devices—we connect lives, businesses, and futures with unbeatable 5G and Full Fibre technology.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Stats Bar -->
+    <section class="py-16 bg-gray-900 text-white">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+                <div class="stat-card pl-6">
+                    <h2 class="text-5xl font-black mb-2 tracking-tighter text-teal-400">99%</h2>
+                    <p class="text-gray-400 uppercase font-bold text-xs tracking-widest">UK 4G Population Coverage</p>
+                </div>
+                <div class="stat-card pl-6">
+                    <h2 class="text-5xl font-black mb-2 tracking-tighter text-teal-400">#1</h2>
+                    <p class="text-gray-400 uppercase font-bold text-xs tracking-widest">Rated Network 11 Years Running</p>
+                </div>
+                <div class="stat-card pl-6">
+                    <h2 class="text-5xl font-black mb-2 tracking-tighter text-teal-400">500+</h2>
+                    <p class="text-gray-400 uppercase font-bold text-xs tracking-widest">Local High Street Stores</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Attractive Enhanced Carousel -->
+    <section class="max-w-7xl mx-auto px-4 py-24">
+        <div class="relative group bg-black rounded-[3rem] overflow-hidden shadow-2xl min-h-[550px] flex flex-col md:flex-row">
+            
+            <!-- Image Side -->
+            <div class="relative w-full md:w-1/2 h-72 md:h-auto overflow-hidden">
+                <img id="carousel-img" 
+                     src="https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=1200&fit=crop" 
+                     class="w-full h-full object-cover transition-all duration-1000 group-hover:scale-110" 
+                     alt="Broadband">
+                <div class="absolute inset-0 bg-gradient-to-t from-black md:bg-gradient-to-r md:from-transparent md:to-black"></div>
+            </div>
+
+            <!-- Content Side -->
+            <div class="relative w-full md:w-1/2 p-10 md:p-20 flex flex-col justify-center bg-black text-white">
+                <div class="inline-block bg-[#00A19C] text-white text-[10px] font-black px-4 py-1 rounded-full w-fit mb-8 tracking-widest uppercase">
+                    Innovation Hub
+                </div>
+
+                <div id="carousel-content" class="carousel-text-animate opacity-100 translate-x-0">
+                    <h2 id="carousel-title" class="text-4xl md:text-6xl font-black mb-6 uppercase italic leading-none tracking-tighter">
+                        Full Fibre <br><span class="text-yellow-400">For Everyone</span>
+                    </h2>
+                    <p id="carousel-desc" class="text-gray-400 mb-10 text-lg leading-relaxed max-w-md">
+                        Our game-changing broadband brings ultra-low latency and speeds up to 1.6Gbps to your doorstep.
+                    </p>
+                    <a id="carousel-link" href="#" class="inline-block bg-white text-black px-10 py-4 rounded-full font-black hover:bg-yellow-400 transition-all transform hover:-translate-y-1">
+                        VIEW OFFERS
+                    </a>
+                </div>
+
+                <!-- Carousel UI Controls -->
+                <div class="flex items-center gap-8 mt-16">
+                    <div class="flex gap-3">
+                        <button id="prev-btn" class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center hover:bg-[#00A19C] hover:border-[#00A19C] transition-all">
+                            <i class="fa-solid fa-chevron-left text-sm"></i>
+                        </button>
+                        <button id="next-btn" class="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center hover:bg-[#00A19C] hover:border-[#00A19C] transition-all">
+                            <i class="fa-solid fa-chevron-right text-sm"></i>
+                        </button>
+                    </div>
+                    <!-- Dots -->
+                    <div id="carousel-dots" class="flex gap-2"></div>
+                </div>
+            </div>
+
+            <!-- Animated Progress Bar -->
+            <div id="carousel-progress" class="absolute bottom-0 left-0 h-1.5 bg-[#00A19C] transition-all ease-linear" style="width: 0%"></div>
+        </div>
+    </section>
+
+    <!-- Bento Box Features -->
+    <section class="max-w-7xl mx-auto px-4 py-12">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+            <div class="md:col-span-8 bg-[#00A19C] rounded-[2.5rem] p-10 text-white flex flex-col justify-between hover-scale relative overflow-hidden min-h-[400px]">
+                <div class="relative z-10">
+                    <h3 class="text-4xl font-black mb-6 italic tracking-tighter">OUR VISION</h3>
+                    <p class="text-xl text-teal-50 max-w-xl leading-relaxed">
+                        To be the most personal, customer-focused technology brand in the UK. We empower our customers with the best tech to make their lives easier every single day.
+                    </p>
+                </div>
+                <div class="absolute -bottom-10 -right-10 opacity-10">
+                    <i class="fa-solid fa-network-wired text-[20rem]"></i>
+                </div>
+            </div>
+
+            <div class="md:col-span-4 bg-gray-100 rounded-[2.5rem] p-10 flex flex-col justify-between hover-scale group">
+                <h3 class="text-3xl font-black text-gray-900 uppercase">Sustainability</h3>
+                <p class="text-gray-600 mt-4">We've committed to being a Net Zero company by 2040, using 100% renewable electricity.</p>
+                <div class="w-16 h-16 bg-white rounded-full flex items-center justify-center mt-8 shadow-sm group-hover:bg-teal-500 group-hover:text-white transition">
+                    <i class="fa-solid fa-leaf text-2xl"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gradient-to-br from-[#00A19C] via-[#007B78] to-[#111111] text-white pt-24 pb-12 px-6">
+        <div class="max-w-7xl mx-auto">
+            
+            <!-- CTA SECTION - SWITCH TO EE BROADBAND -->
+            <div class="bg-white/10 backdrop-blur-md p-8 md:p-12 rounded-[2rem] border border-white/10 mb-20 flex flex-col lg:flex-row items-center justify-between gap-8">
+                <div class="text-center lg:text-left flex-1">
+                    <h3 class="text-4xl md:text-5xl font-black italic uppercase mb-4 leading-tight">SWITCH TO EE SIM ONLY</h3>
+                    <p class="text-teal-50 opacity-90 text-lg">More people are choosing EE. Join the UK's best network with flexible 30-day rolling contracts.</p>
+                </div>
+                <div class="flex flex-col sm:flex-row w-full lg:w-auto gap-4">
+                    <a href="tel:+000000" class="cta-button bg-white text-[#00A19C] px-10 py-5 rounded-full font-black uppercase hover:text-white text-center relative z-10">Call Now</a>
+                    <a href="Broadband.html" class="bg-transparent border-2 border-white text-white px-10 py-5 rounded-full font-black uppercase hover:bg-white hover:text-[#00A19C] transition text-center">Explore SIM Deals</a>
+                </div>
+            </div>
+
+            <!-- FOOTER LINKS GRID -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-12 mb-20">
+                <!-- LOGO & ABOUT -->
+                <div class="lg:col-span-2">
+                    <div class="ee-logo-circle w-14 h-14 flex flex-col items-center justify-center mb-8 shadow-xl">
+                        <span class="text-xs font-black">E</span>
+                        <span class="text-xs font-black">E</span>
+                    </div>
+                    <p class="text-teal-50 leading-relaxed max-w-xs opacity-70">
+                        We are the UK’s best network, providing award-winning mobile and broadband services across the country.
+                    </p>
+                </div>
+
+                <!-- Column 1 -->
+                <div>
+                    <h4 class="font-black text-lg mb-8 uppercase tracking-widest text-yellow-300">Help</h4>
+                    <ul class="space-y-4 opacity-80 font-medium">
+                        <li><a href="index.html" class="hover:text-yellow-300 transition">Home</a></li>
+                        <li><a href="About.html" class="hover:text-yellow-300 transition">About Us</a></li>
+                        <li><a href="Mobile.html" class="hover:text-yellow-300 transition">Mobile</a></li>
+                        <li><a href="Broadband.html" class="hover:text-yellow-300 transition">SIM Only</a></li>
+                        <li><a href="Contact.html" class="hover:text-yellow-300 transition">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Us -->
+                <div>
+                    <h4 class="font-black text-lg mb-8 uppercase tracking-widest text-yellow-300">Contact</h4>
+                    <a href="tel:+000000" class="inline-block bg-yellow-300 text-black px-6 py-3 rounded-full font-black hover:bg-white transition">Call Now</a>
+                </div>
+            </div>
+
+            <!-- COPYRIGHT -->
+            <div class="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center text-teal-50 text-sm gap-6 opacity-60">
+                <p>&copy; 2026 Growlatics. Inspired by EE branding.</p>
+                <div class="flex space-x-8">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms & Conditions</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Logic -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Mobile Menu
+            const menuToggle = document.getElementById('menu-toggle');
+            const closeMenu = document.getElementById('close-menu');
+            const drawer = document.getElementById('mobile-drawer');
+            menuToggle.addEventListener('click', () => drawer.classList.add('open'));
+            closeMenu.addEventListener('click', () => drawer.classList.remove('open'));
+
+            // Advanced Carousel Logic
+            const carouselData = [
+                {
+                    img: 'https://images.unsplash.com/photo-1480714378408-67cf0d13bc1b?w=1200&fit=crop',
+                    title: 'Full Fibre <br><span class="text-yellow-400">For Everyone</span>',
+                    desc: 'Our game-changing broadband brings ultra-low latency and speeds up to 1.6Gbps to your doorstep.',
+                    link: 'VIEW OFFERS'
+                },
+                {
+                    img: 'https://images.unsplash.com/photo-1550745165-9bc0b252726f?w=1200&fit=crop',
+                    title: 'The UK\'s <br><span class="text-[#00A19C]">Best 5G</span>',
+                    desc: 'More 5G in more places. Stream, game, and download on the move with zero lag.',
+                    link: 'EXPLORE 5G'
+                },
+                {
+                    img: 'https://images.unsplash.com/photo-1512428559087-560fa5ceab42?w=1200&fit=crop',
+                    title: 'Cyber Security <br><span class="text-teal-400">Built-in</span>',
+                    desc: 'Stay safe online with advanced network security included in your plan at no extra cost.',
+                    link: 'LEARN SECURITY'
+                }
+            ];
+
+            let idx = 0;
+            const title = document.getElementById('carousel-title');
+            const desc = document.getElementById('carousel-desc');
+            const link = document.getElementById('carousel-link');
+            const img = document.getElementById('carousel-img');
+            const content = document.getElementById('carousel-content');
+            const progress = document.getElementById('carousel-progress');
+            const dotContainer = document.getElementById('carousel-dots');
+
+            // Setup Dots
+            carouselData.forEach((_, i) => {
+                const dot = document.createElement('div');
+                dot.className = `h-1.5 w-6 rounded-full bg-white/20 transition-all ${i===0 ? 'bg-[#00A19C] w-10' : ''}`;
+                dotContainer.appendChild(dot);
+            });
+
+            function updateCarousel(newIdx) {
+                // Fade Out
+                content.classList.replace('opacity-100', 'opacity-0');
+                content.classList.add('-translate-x-8');
+                img.style.opacity = '0.4';
+
+                setTimeout(() => {
+                    idx = newIdx;
+                    title.innerHTML = carouselData[idx].title;
+                    desc.textContent = carouselData[idx].desc;
+                    link.textContent = carouselData[idx].link;
+                    img.src = carouselData[idx].img;
+
+                    // Update Dots
+                    const dots = dotContainer.children;
+                    for (let i = 0; i < dots.length; i++) {
+                        dots[i].className = `h-1.5 w-6 rounded-full bg-white/20 transition-all ${i===idx ? 'bg-[#00A19C] w-10' : ''}`;
+                    }
+
+                    // Fade In
+                    content.classList.replace('opacity-0', 'opacity-100');
+                    content.classList.remove('-translate-x-8');
+                    img.style.opacity = '1';
+                    startProgress();
+                }, 400);
+            }
+
+            function startProgress() {
+                progress.style.transition = 'none';
+                progress.style.width = '0%';
+                setTimeout(() => {
+                    progress.style.transition = 'width 5000ms linear';
+                    progress.style.width = '100%';
+                }, 10);
+            }
+
+            const autoPlay = () => {
+                idx = (idx + 1) % carouselData.length;
+                updateCarousel(idx);
+            };
+
+            let interval = setInterval(autoPlay, 5000);
+            startProgress();
+
+            document.getElementById('next-btn').addEventListener('click', () => {
+                clearInterval(interval);
+                autoPlay();
+                interval = setInterval(autoPlay, 5000);
+            });
+
+            document.getElementById('prev-btn').addEventListener('click', () => {
+                clearInterval(interval);
+                idx = (idx - 1 + carouselData.length) % carouselData.length;
+                updateCarousel(idx);
+                interval = setInterval(autoPlay, 5000);
+            });
+        });
+    </script>
+</body>
+</html>

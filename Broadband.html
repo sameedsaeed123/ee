@@ -1,0 +1,1085 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SIM Only - EE Sale | Connecting the UK</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --ee-teal: #007c89; 
+            --ee-dark: #111111;
+            --ee-yellow: #FFEB00;
+        }
+
+        body { font-family: 'Inter', sans-serif; overflow-x: hidden; background-color: #fff; }
+
+        .ee-logo-circle {
+            background-color: var(--ee-yellow);
+            border-radius: 50%;
+            color: var(--ee-dark);
+            transition: transform 0.3s ease;
+        }
+        .ee-logo-circle:hover { transform: rotate(10deg) scale(1.1); }
+
+        .hero-bg {
+            background-color: #007c89;
+            background-image: radial-gradient(circle at 75% 50%, rgba(255,255,255,0.2) 0%, transparent 50%);
+            position: relative;
+        }
+        
+        .hero-bg::before {
+            content: "";
+            position: absolute;
+            top: 0; right: 0; bottom: 0; left: 0;
+            background: radial-gradient(circle at 75% 50%, rgba(255,255,255,0.15) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        #mobile-drawer {
+            transform: translateX(100%);
+            transition: transform 0.3s ease-in-out;
+        }
+        #mobile-drawer.active {
+            transform: translateX(0);
+        }
+        /* Unique: Fiber Speed Light Streaks */
+        .fiber-container {
+            position: absolute;
+            inset: 0;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .streak {
+            position: absolute;
+            background: linear-gradient(90deg, transparent, var(--ee-teal), transparent);
+            height: 1px;
+            width: 200px;
+            opacity: 0.3;
+            animation: move-streak linear infinite;
+        }
+        @keyframes move-streak {
+            0% { transform: translateX(-200px) translateY(var(--y)); opacity: 0; }
+            50% { opacity: 0.6; }
+            100% { transform: translateX(120vw) translateY(var(--y)); opacity: 0; }
+        }
+
+        /* Sketch-style Heading with Glow */
+        .hero-heading {
+            font-weight: 900;
+            text-transform: uppercase;
+            line-height: 0.85;
+            letter-spacing: -2px;
+            filter: drop-shadow(0 0 15px rgba(220, 243, 0, 0.2));
+        }
+
+        /* Glassmorphism Postcode Card */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            transition: transform 0.3s ease;
+        }
+        .glass-card:focus-within {
+            transform: translateY(-5px);
+            border-color: var(--ee-lime);
+        }
+
+        /* Floating Animation for Hardware */
+        .float-hardware {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(1deg); }
+        }
+
+        /* Button Glow Effect */
+        .btn-ee {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+        .btn-ee:hover {
+            box-shadow: 0 0 20px var(--ee-lime);
+            transform: scale(1.02);
+        }
+                /* Smooth Tab Animation */
+                .tab-pill {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* Card Hover Effects */
+        .deal-card {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 1px solid #f0f0f0;
+        }
+        .deal-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 30px 60px -15px rgba(0, 124, 137, 0.15);
+            border-color: var(--ee-teal);
+        }
+
+        /* Speed Header Gradient */
+        .speed-header {
+            background: linear-gradient(135deg, #007c89 0%, #004d55 100%);
+        }
+
+        /* Most Popular Glow */
+        .popular-glow {
+            position: relative;
+        }
+        .popular-glow::after {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            background: linear-gradient(45deg, var(--ee-lime), var(--ee-teal));
+            border-radius: 2.5rem;
+            z-index: -1;
+            opacity: 0.4;
+        }
+        /* Unique: Animated Fiber Glow Line */
+        .fiber-line {
+            position: absolute;
+            left: 19px;
+            top: 40px;
+            bottom: 40px;
+            width: 2px;
+            background: linear-gradient(to bottom, #007c89 0%, #dcf300 50%, #007c89 100%);
+            z-index: 0;
+        }
+
+        /* Glassmorphism Card for Image */
+        .glass-float {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Hover interaction for steps */
+        .step-card {
+            transition: all 0.3s ease;
+        }
+        .step-card:hover {
+            transform: translateX(10px);
+        }
+        .step-card:hover .step-num {
+            background-color: #dcf300;
+            color: black;
+            box-shadow: 0 0 15px #dcf300;
+        }
+        /* Creative Hero: Mesh Gradient */
+        .hero-mesh {
+            background-color: var(--ee-lime);
+            background-image: 
+                radial-gradient(at 0% 0%, hsla(184,100%,40%,0.15) 0, transparent 50%), 
+                radial-gradient(at 100% 100%, hsla(184,100%,30%,0.1) 0, transparent 50%);
+        }
+
+        .condensed-header {
+            font-weight: 900;
+            letter-spacing: -0.05em;
+            text-transform: uppercase;
+            line-height: 0.85;
+        }
+
+        /* Video Card Effects */
+        .video-container {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            perspective: 1000px;
+        }
+        .video-container:hover {
+            transform: scale(1.02) rotateY(-5deg);
+        }
+
+        .play-btn-pulse {
+            animation: pulse-border 2s infinite;
+        }
+        @keyframes pulse-border {
+            0% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0.7); }
+            70% { box-shadow: 0 0 0 20px rgba(255, 255, 255, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 255, 255, 0); }
+        }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.9);
+            transform: translateY(-5px);
+        }
+
+        /* Tab Styles */
+        .tab-btn {
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        .tab-btn.active {
+            color: #111111;
+            border-color: #111111 !important;
+        }
+        .tab-content {
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+        .tab-content.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-white">
+
+    <!-- Header -->
+    <header class="bg-white shadow-md sticky top-0 z-[100]">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <a href="#" class="flex items-center group">
+                    <div class="ee-logo-circle w-10 h-10 flex flex-col items-center justify-center shadow-sm">
+                        <span class="text-[10px] font-black leading-none">E</span>
+                        <span class="text-[10px] font-black leading-none">E</span>
+                    </div>
+                    <span class="ml-3 font-black text-xl tracking-tighter text-gray-900">EE SALE</span>
+                </a>
+                
+                <nav class="hidden lg:flex items-center space-x-10 h-full">
+                    <a href="index.html" class="text-sm font-bold text-gray-600 hover:text-[#00A19C] transition">Home</a>
+                    <a href="About.html" class="text-sm font-bold text-gray-600 hover:text-[#00A19C] transition">About Us</a>
+                    <a href="Mobile.html" class="text-sm font-bold text-gray-600 hover:text-[#00A19C] transition">Mobile</a>
+                    <a href="Broadband.html" class="text-sm font-bold text-[#00A19C] border-b-2 border-[#00A19C] py-2">SIM Only</a>
+                    <a href="Contact.html" class="text-sm font-bold text-gray-600 hover:text-[#00A19C] transition">Contact Us</a>
+                </nav>
+                
+                <button id="menu-toggle" class="lg:hidden text-gray-900 text-2xl">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer -->
+    <div id="mobile-drawer" class="fixed inset-0 bg-white z-[150] lg:hidden flex flex-col p-6">
+        <div class="flex justify-between items-center mb-10">
+            <div class="ee-logo-circle w-10 h-10 flex flex-col items-center justify-center">
+                <span class="text-[10px] font-bold">E</span>
+                <span class="text-[10px] font-bold">E</span>
+            </div>
+            <button id="close-menu" class="text-3xl">&times;</button>
+        </div>
+        <ul class="space-y-6 text-xl font-bold">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="About.html" class="text-[#00A19C]">About Us</a></li>
+            <li><a href="Mobile.html">Mobile Deals</a></li>
+            <li><a href="Broadband.html">SIM Only</a></li>
+            <li><a href="Contact.html">Contact Us</a></li>
+        </ul>
+    </div>
+
+    <!-- Top Login Bar -->
+    <div class="bg-[#dcf300] py-2 px-4 relative z-[100]">
+        <div class="max-w-7xl mx-auto flex items-center justify-center gap-2 text-sm font-bold text-black">
+            <span>EE customers get exclusive SIM-only deals</span>
+            <a href="#" class="flex items-center gap-1 border-b border-black hover:opacity-70 transition">
+                <i class="fa-regular fa-user text-xs"></i> Call Now
+            </a>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="bg-[#050505] text-white relative py-20 lg:py-32 overflow-hidden">
+        
+        <!-- Animated Background Streaks -->
+        <div class="fiber-container">
+            <div class="streak" style="--y: 10vh; animation-duration: 3s;"></div>
+            <div class="streak" style="--y: 40vh; animation-duration: 5s; width: 400px; background: var(--ee-lime);"></div>
+            <div class="streak" style="--y: 70vh; animation-duration: 4s;"></div>
+            <div class="streak" style="--y: 25vh; animation-duration: 6s; opacity: 0.2;"></div>
+            <div class="streak" style="--y: 85vh; animation-duration: 2.5s; width: 300px; background: var(--ee-lime);"></div>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 items-center relative z-10">
+            
+            <!-- Left Content -->
+            <div>
+                <div class="inline-block bg-white/10 px-3 py-1 rounded-full mb-6 border border-white/20">
+                    <p class="text-[10px] font-black tracking-widest uppercase text-[#dcf300]">UK's No.1 Network Technology</p>
+                </div>
+                
+                <h1 class="hero-heading text-6xl md:text-8xl italic mb-6">
+                    <span class="text-[#dcf300]">SIM Deals Sorted</span><br>
+                    <span class="text-white">This Year</span>
+                </h1>
+                
+                <p class="text-lg text-gray-300 max-w-lg mb-8 leading-relaxed">
+                    Unbeatable flexibility with unlimited data. Switch to the UK's best network and get <span class="text-white font-bold">30-day rolling contracts</span>.
+                </p>
+                
+
+                <p class="mt-6 text-[10px] text-gray-500 font-bold uppercase tracking-widest">
+                    Unlimited Data. £15/month. T&Cs Apply.
+                </p>
+            </div>
+
+            <!-- Right Content: Hardware with depth -->
+            <div class="relative flex justify-center lg:justify-end">
+                <!-- Glowing Aura -->
+                <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-[#007c89]/20 blur-[100px] rounded-full"></div>
+                
+                <div class="float-hardware">
+                    <img src="./assests/eewifi7-removebg-preview.png" 
+                         alt="EE SIM Card" 
+                         class="w-full max-w-lg drop-shadow-[0_35px_35px_rgba(0,0,0,0.5)] relative z-20">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Section -->
+    <section class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
+                <div>
+                    <h2 class="text-4xl font-black tracking-tighter uppercase mb-2">Why choose EE SIM Only?</h2>
+                    <div class="h-1 w-20 bg-[#007c89]"></div>
+                </div>
+                <p class="text-gray-500 font-medium max-w-xs">The smarter way to stay connected with flexible contracts.</p>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="group p-8 rounded-3xl border border-gray-100 hover:border-[#007c89]/30 hover:bg-gray-50 transition-all duration-300">
+                    <div class="w-14 h-14 bg-[#007c89]/10 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-user-shield text-2xl text-[#007c89]"></i>
+                    </div>
+                    <h3 class="text-xl font-black mb-4">No Contract Tie-Ins</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Total flexibility with 30-day rolling contracts. Change or cancel anytime without penalties.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="group p-8 rounded-3xl border border-gray-100 hover:border-[#007c89]/30 hover:bg-gray-50 transition-all duration-300">
+                    <div class="w-14 h-14 bg-[#007c89]/10 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-bolt-lightning text-2xl text-[#007c89]"></i>
+                    </div>
+                    <h3 class="text-xl font-black mb-4">5G Network Power</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Access the UK's fastest 5G network. Ultra-low latency for gaming and HD streaming on the go.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="group p-8 rounded-3xl border border-gray-100 hover:border-[#007c89]/30 hover:bg-gray-50 transition-all duration-300">
+                    <div class="w-14 h-14 bg-[#007c89]/10 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-fingerprint text-2xl text-[#007c89]"></i>
+                    </div>
+                    <h3 class="text-xl font-black mb-4">Unlimited Options</h3>
+                    <p class="text-gray-600 text-sm leading-relaxed">Choose from truly unlimited data plans. Stream, browse, and download without worrying about limits.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+ 
+    <div class="max-w-7xl mx-auto">
+        
+        <!-- Header Section -->
+        <div class="mb-12">
+            <h2 class="text-4xl md:text-5xl font-black tracking-tighter uppercase italic mb-4">
+                EE SIM Only <span class="text-[#007c89]">Deals</span>
+            </h2>
+            <p class="text-gray-500 max-w-2xl font-medium leading-relaxed">
+                We've got data allowances to suit every lifestyle. Whether you're a light user or a data-hungry streamer, 
+                experience the UK's most reliable 5G network.
+            </p>
+        </div>
+
+        <!-- Animated Custom Tabs -->
+        <div class="flex items-center mb-16 p-1.5 bg-gray-100 rounded-full w-fit">
+            <button class="tab-pill px-8 py-3 rounded-full bg-white shadow-sm text-sm font-black uppercase tracking-wider">SIM Only Plans</button>
+            </div>
+
+        <!-- Deals Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+
+            <!-- Card 1: 5GB -->
+            <div class="deal-card bg-white rounded-[2.5rem] flex flex-col overflow-hidden">
+                <div class="speed-header p-8 text-center relative overflow-hidden">
+                    <p class="text-white/70 text-xs font-black uppercase tracking-widest mb-1">Light User</p>
+                    <h3 class="text-4xl font-black text-[#dcf300]">5<span class="text-xl">GB</span></h3>
+                </div>
+                <div class="p-8 flex-1 flex flex-col">
+                    <p class="text-xs font-bold text-[#007c89] mb-4">Perfect for occasional browsing</p>
+                    <ul class="space-y-3 mb-8 text-sm">
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check mt-1 text-gray-300"></i> Unlimited minutes & texts</li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check mt-1 text-gray-300"></i> 4G data included</li>
+                        <li class="flex items-start gap-2 font-medium">Great for messaging & emails</li>
+                    </ul>
+                    <div class="mt-auto">
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-3xl font-black">£7</span>
+                            <span class="text-gray-400 text-sm">/month</span>
+                        </div>
+                        <p class="text-[10px] text-gray-400 mt-2 uppercase font-bold">30 Day Rolling • £0 Upfront</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: 50GB -->
+            <div class="deal-card bg-white rounded-[2.5rem] flex flex-col overflow-hidden">
+                <div class="speed-header p-8 text-center">
+                    <p class="text-white/70 text-xs font-black uppercase tracking-widest mb-1">Heavy User</p>
+                    <h3 class="text-4xl font-black text-[#dcf300]">50<span class="text-xl">GB</span></h3>
+                </div>
+                <div class="p-8 flex-1 flex flex-col">
+                    <p class="text-xs font-bold text-[#007c89] mb-4">Ideal for daily streaming</p>
+                    <ul class="space-y-3 mb-8 text-sm">
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check mt-1 text-gray-300"></i> Unlimited calls & texts</li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check mt-1 text-gray-300"></i> 5G data speeds</li>
+                        <li class="flex items-start gap-2 font-medium">Stream HD videos daily</li>
+                    </ul>
+                    <div class="mt-auto">
+                        <div class="bg-[#dcf300] py-2 px-4 rounded-xl mb-4 text-center">
+                            <span class="text-[11px] font-black uppercase">7x the data for extra £3</span>
+                        </div>
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-3xl font-black">£10</span>
+                            <span class="text-gray-400 text-sm">/month</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Unlimited (MOST POPULAR) -->
+            <div class="deal-card popular-glow bg-white rounded-[2.5rem] flex flex-col overflow-hidden">
+                <div class="speed-header p-8 text-center relative">
+                    <div class="absolute top-4 right-4 bg-white/20 backdrop-blur-md px-2 py-1 rounded text-[8px] font-black text-white uppercase tracking-tighter">Popular</div>
+                    <p class="text-white/70 text-xs font-black uppercase tracking-widest mb-1">Best Value</p>
+                    <h3 class="text-4xl font-black text-[#dcf300]">Unlimited</h3>
+                </div>
+                <div class="p-8 flex-1 flex flex-col">
+                    <p class="text-xs font-bold text-[#007c89] mb-4">For unlimited streaming & browsing</p>
+                    <ul class="space-y-3 mb-8 text-sm">
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check mt-1 text-[#007c89]"></i> Truly unlimited data</li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check mt-1 text-[#007c89]"></i> 5G included at no extra cost</li>
+                        <li class="flex items-start gap-2 font-bold text-gray-900">No throttling or fair usage limits</li>
+                    </ul>
+                    <div class="mt-auto">
+                        <div class="bg-[#007c89] text-[#dcf300] py-2 px-4 rounded-xl mb-4 text-center">
+                            <span class="text-[11px] font-black uppercase">Our most popular plan</span>
+                        </div>
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-3xl font-black">£15</span>
+                            <span class="text-gray-400 text-sm">/month</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4: Unlimited Plus -->
+            <div class="deal-card bg-[#111] rounded-[2.5rem] flex flex-col overflow-hidden text-white">
+                <div class="bg-gradient-to-br from-gray-800 to-black p-8 text-center">
+                    <p class="text-white/50 text-xs font-black uppercase tracking-widest mb-1">Premium Plan</p>
+                    <h3 class="text-4xl font-black text-[#dcf300]">Unlimited<span class="text-xl"> Plus</span></h3>
+                </div>
+                <div class="p-8 flex-1 flex flex-col">
+                    <p class="text-xs font-bold text-[#dcf300] mb-4">Premium extras included</p>
+                    <ul class="space-y-3 mb-8 text-sm text-gray-400">
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check mt-1 text-gray-600"></i> Unlimited 5G data</li>
+                        <li class="flex items-start gap-2"><i class="fa-solid fa-circle-check mt-1 text-gray-600"></i> Smart Benefits included</li>
+                        <li class="flex items-start gap-2 font-medium text-white">Roam like at home in 48 countries</li>
+                    </ul>
+                    <div class="mt-auto">
+                        <div class="flex items-baseline gap-1">
+                            <span class="text-3xl font-black">£25</span>
+                            <span class="text-gray-400 text-sm">/month</span>
+                        </div>
+                        <p class="text-[10px] text-gray-600 mt-2 uppercase font-bold tracking-tighter">30 Day Rolling Contract</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Sticky Bottom Action -->
+        <div class="mt-16 flex justify-center md:justify-end">
+            <button class="group flex items-center gap-4 bg-black text-white px-10 py-4 rounded-full font-black uppercase tracking-widest hover:bg-[#007c89] transition-all shadow-xl">
+                Order Your SIM
+                <i class="fa-solid fa-arrow-right transition-transform group-hover:translate-x-2"></i>
+            </button>
+        </div>
+
+    </div>
+
+    <section class="max-w-7xl mx-auto px-6 py-24 relative overflow-hidden">
+    
+        <!-- Abstract Background Deco -->
+        <div class="absolute -top-24 -right-24 w-96 h-96 bg-[#dcf300]/10 rounded-full blur-3xl"></div>
+        <div class="absolute -bottom-24 -left-24 w-96 h-96 bg-[#007c89]/10 rounded-full blur-3xl"></div>
+    
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+            
+            <!-- Left Column: The Interactive Journey -->
+            <div class="relative">
+                <h2 class="text-5xl font-black tracking-tighter uppercase italic mb-16">
+                    Getting started <span class="text-[#007c89] relative">is easy
+                        <svg class="absolute -bottom-2 left-0 w-full" height="8" viewBox="0 0 100 8" preserveAspectRatio="none">
+                            <path d="M0 7C30 7 70 1 100 1" stroke="#dcf300" stroke-width="4" fill="none" />
+                        </svg>
+                    </span>
+                </h2>
+    
+                <div class="relative space-y-12">
+                    <!-- Vertical Fiber Line -->
+                    <div class="fiber-line"></div>
+    
+                    <!-- Step 1 -->
+                    <div class="step-card relative flex gap-8 group">
+                        <div class="step-num flex-shrink-0 w-10 h-10 rounded-xl bg-[#007c89] text-white flex items-center justify-center font-black z-10 transition-all duration-300">1</div>
+                        <div>
+                            <h3 class="text-xl font-black text-gray-900 mb-2">Choose your data plan</h3>
+                            <p class="text-gray-500 leading-relaxed max-w-sm">From light 5GB plans to unlimited data. All with 30-day flexibility.</p>
+                        </div>
+                    </div>
+    
+                    <!-- Step 2 -->
+                    <div class="step-card relative flex gap-8 group">
+                        <div class="step-num flex-shrink-0 w-10 h-10 rounded-xl bg-[#007c89] text-white flex items-center justify-center font-black z-10 transition-all duration-300">2</div>
+                        <div>
+                            <h3 class="text-xl font-black text-gray-900 mb-2">Keep your number</h3>
+                            <p class="text-gray-500 leading-relaxed max-w-sm">We make porting easy. Transfer your existing number or get a <span class="text-[#007c89] font-bold">brand new one</span>.</p>
+                        </div>
+                    </div>
+    
+                    <!-- Step 3 -->
+                    <div class="step-card relative flex gap-8 group">
+                        <div class="step-num flex-shrink-0 w-10 h-10 rounded-xl bg-[#007c89] text-white flex items-center justify-center font-black z-10 transition-all duration-300">3</div>
+                        <div>
+                            <h3 class="text-xl font-black text-gray-900 mb-2">Activate instantly</h3>
+                            <p class="text-gray-500 leading-relaxed max-w-sm">Pop in your SIM, follow simple activation steps, and you're connected to the UK's best network.</p>
+                        </div>
+                    </div>
+                </div>
+    
+                <button class="mt-16 bg-black text-white px-10 py-4 rounded-2xl font-black uppercase tracking-widest hover:bg-[#007c89] transition-all transform hover:-translate-y-1 shadow-2xl">
+                    Get Started Today
+                </button>
+            </div>
+    
+            <!-- Right Column: Creative Depth Imagery -->
+            <div class="relative">
+                <!-- Large Deco Circle -->
+                <div class="absolute inset-0 bg-gradient-to-tr from-[#dcf300] to-yellow-200 rounded-full scale-90 translate-x-10 translate-y-10 shadow-inner"></div>
+                
+                <!-- Main Lifestyle Image Container -->
+                <div class="relative z-10 rounded-[3rem] overflow-hidden shadow-2xl transform rotate-3 hover:rotate-0 transition-transform duration-700">
+                    <img src="./assests/SWITCHINGEASIER" 
+                         alt="Happy Home Connection" 
+                         class="w-full h-[500px] object-cover">
+                </div>
+    
+                <!-- Floating Hardware Badge (Glassmorphism) -->
+                <div class="glass-float absolute -bottom-10 -left-10 p-6 rounded-[2rem] z-20 hidden md:block animate-bounce" style="animation-duration: 4s;">
+                    <div class="flex items-center gap-4">
+                        <div class="w-16 h-16 bg-black rounded-2xl flex items-center justify-center">
+                            <img src="./assests/SMARTHUB-removebg-preview (1).png" alt="EE SIM">
+                        </div>
+                        <div>
+                            <p class="text-[10px] font-black uppercase text-[#007c89]">Next-Gen Connection</p>
+                            <p class="text-lg font-black text-black leading-none">Triple-Cut SIM</p>
+                        </div>
+                    </div>
+                </div>
+    
+                <!-- Decorative Dots -->
+                <div class="absolute top-0 right-0 p-4 grid grid-cols-4 gap-2 z-0 opacity-40">
+                    <div class="w-2 h-2 bg-black rounded-full"></div><div class="w-2 h-2 bg-black rounded-full"></div><div class="w-2 h-2 bg-black rounded-full"></div><div class="w-2 h-2 bg-black rounded-full"></div>
+                    <div class="w-2 h-2 bg-black rounded-full"></div><div class="w-2 h-2 bg-black rounded-full"></div><div class="w-2 h-2 bg-black rounded-full"></div><div class="w-2 h-2 bg-black rounded-full"></div>
+                    <div class="w-2 h-2 bg-black rounded-full"></div><div class="w-2 h-2 bg-black rounded-full"></div><div class="w-2 h-2 bg-black rounded-full"></div><div class="w-2 h-2 bg-black rounded-full"></div>
+                </div>
+            </div>
+    
+        </div>
+    </section> 
+
+    <!-- Hero Section: EE ONE -->
+    <section class="hero-mesh min-h-[600px] flex items-center py-20 px-6 overflow-hidden">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            
+            <!-- Left: Text Content -->
+            <div class="z-10">
+                <div class="inline-flex items-center gap-2 bg-black text-white px-4 py-1 rounded-full text-xs font-bold mb-6 tracking-widest">
+                    <span class="w-2 h-2 bg-[#E7F300] rounded-full animate-pulse"></span> EXCLUSIVE BENEFIT
+                </div>
+                <h1 class="condensed-header text-7xl md:text-9xl mb-8">
+                    Unlock <br><span class="text-[#007C89]">EE ONE</span>
+                </h1>
+                
+                <p class="text-xl font-semibold text-gray-900 mb-8 max-w-lg leading-snug">
+                    When you pair EE SIM with Broadband or take multiple SIM plans, you don't just get service—you unlock rewards.
+                </p>
+
+                <div class="space-y-6 mb-10">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-black/5 flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-sterling-sign text-[#007C89]"></i>
+                        </div>
+                        <p class="text-gray-800 font-medium pt-1">Save up to <span class="font-black text-2xl">£10</span> monthly on multi-SIM or bundled plans.</p>
+                    </div>
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-xl bg-black/5 flex items-center justify-center flex-shrink-0">
+                            <i class="fa-solid fa-rotate text-[#007C89]"></i>
+                        </div>
+                        <p class="text-gray-800 font-medium pt-1">Total freedom with <span class="font-black">30-Day Rolling Contracts</span> on all SIM plans.</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-wrap gap-4">
+                    <button class="bg-black text-white px-10 py-4 rounded-2xl font-black uppercase hover:bg-[#007C89] transition-all shadow-xl">
+                        Order Your SIM
+                    </button>
+                    <button class="bg-white/30 backdrop-blur-md border border-white/40 text-black px-10 py-4 rounded-2xl font-black uppercase hover:bg-white/50 transition-all">
+                        Learn More
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right: Interactive Video Thumbnail -->
+            <div class="relative video-container">
+                <div class="rounded-[3rem] overflow-hidden shadow-[0_50px_100px_-20px_rgba(0,0,0,0.3)] border-8 border-white/20 relative">
+                    <img src="./assests/INTRODUCINGEE.avif" alt="Intro Video" class="w-full aspect-video object-cover grayscale-[0.2]">
+                    
+                    <!-- Video Overlay -->
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent flex flex-col justify-end p-10">
+                        <p class="text-white font-black text-3xl italic uppercase mb-2">Introducing</p>
+                        <p class="text-[#E7F300] font-black text-5xl tracking-tighter uppercase leading-none">EE ONE</p>
+                    </div>
+
+                    <!-- Play Button -->
+                    <button class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 bg-white rounded-full flex items-center justify-center play-btn-pulse transition-transform hover:scale-110">
+                        <i class="fa-solid fa-play text-2xl text-black ml-1"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lower Section: Learn More -->
+    <section class="max-w-7xl mx-auto px-6 py-24">
+        <div class="flex flex-col md:flex-row justify-between items-end mb-16 gap-4">
+            <div>
+                <h2 class="text-4xl font-black tracking-tighter uppercase mb-2">Learn about <span class="text-[#007C89]">EE SIM Only</span></h2>
+                <div class="h-1.5 w-24 bg-[#E7F300] rounded-full"></div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+            
+            <!-- Card 1: 5G Network -->
+            <div class="glass-card p-10 rounded-[3rem] flex flex-col md:flex-row items-center gap-10">
+                <div class="w-full md:w-1/2">
+                    <img src="./assests/eewifi7-removebg-preview.png" alt="5G Network" class="w-full drop-shadow-2xl">
+                </div>
+                <div class="w-full md:w-1/2">
+                    <h3 class="text-2xl font-black mb-4">5G Included</h3>
+                    <p class="text-gray-600 mb-8 leading-relaxed">
+                        Get blazing speeds of up to <span class="text-black font-bold">1Gbps</span>. Stream, game, and download faster than ever on the UK's <span class="text-black font-bold">best network</span>.
+                    </p>
+                    <button class="w-full border-2 border-black py-3 rounded-xl font-black uppercase hover:bg-black hover:text-white transition-all">
+                        Explore 5G Coverage
+                    </button>
+                </div>
+            </div>
+
+            <!-- Card 2: Powered by BT -->
+            <div class="glass-card p-10 rounded-[3rem] flex flex-col md:flex-row items-center gap-10">
+                <div class="w-full md:w-1/3 flex justify-center">
+                    <div class="w-32 h-32 md:w-48 md:h-48 rounded-full border-4 border-gray-100 flex items-center justify-center p-8 bg-white">
+                        <img src="./assests/bt-removebg-preview.png" alt="BT Logo" class="w-full">
+                    </div>
+                </div>
+                <div class="w-full md:w-2/3">
+                    <h3 class="text-2xl font-black mb-4">Powered by BT</h3>
+                    <p class="text-gray-600 leading-relaxed">
+                        The best of both worlds. We combine the world-class <span class="text-black font-bold">infrastructure and reliability of BT</span> with the award-winning innovation and customer service of EE.
+                    </p>
+                    <div class="mt-6 flex items-center gap-2 text-[#007C89] font-bold">
+                        <i class="fa-solid fa-shield-check"></i>
+                        <span>Award-Winning Network</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="max-w-7xl mx-auto px-6 py-20">
+        <!-- Section Heading -->
+        <h2 class="text-3xl md:text-4xl font-extrabold text-gray-900 mb-8 tracking-tight">
+            Boost your SIM with our extras
+        </h2>
+
+        <!-- Tabs Navigation -->
+        <div class="flex items-center space-x-8 border-b border-gray-200 mb-10">
+            <button class="tab-btn active border-b-4 border-black pb-3 text-sm font-bold tracking-wide" data-tab="all">All</button>
+            <button class="tab-btn pb-3 text-sm font-bold text-gray-500 hover:text-black transition border-b-4 border-transparent" data-tab="data-roaming">Data Roaming</button>
+            <button class="tab-btn pb-3 text-sm font-bold text-gray-500 hover:text-black transition border-b-4 border-transparent" data-tab="entertainment">Entertainment</button>
+        </div>
+
+        <!-- Tab Content: All -->
+        <div class="tab-content active" id="all-content">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                
+                <!-- Card 1: Roam Abroad -->
+                <div class="card-border rounded-[2rem] overflow-hidden flex flex-col p-6 pt-0">
+                    <div class="h-52 -mx-6 mb-6 relative overflow-hidden bg-gray-900">
+                        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&q=80&w=800" alt="Travel" class="w-full h-full object-cover opacity-70">
+                        <div class="absolute inset-0 flex flex-col justify-center px-6">
+                            <span class="unrivalled-text text-3xl outline-text">ROAM</span>
+                            <span class="unrivalled-text text-3xl text-white">LIKE HOME</span>
+                        </div>
+                    </div>
+                    <span class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">International Roaming</span>
+                    <h3 class="text-xl font-extrabold text-gray-900 mb-3">Use data abroad</h3>
+                    <p class="text-[15px] text-gray-600 leading-relaxed mb-8 flex-grow">
+                        Stay connected in 48 destinations worldwide. Use your UK allowance abroad at no extra cost with Smart Benefits.
+                    </p>
+                    <button class="w-full border-2 border-black rounded-full py-2.5 font-bold text-sm hover:bg-black hover:text-white transition-colors">
+                        Explore Roaming
+                    </button>
+                </div>
+
+                <!-- Card 2: Entertainment Pass -->
+                <div class="card-border rounded-[2rem] overflow-hidden flex flex-col p-6 pt-0">
+                    <div class="h-52 -mx-6 mb-6 flex items-center justify-center bg-gray-50 p-8">
+                        <img src="./assests/3f57f2718cbf011c1eddf12b90f12cac-removebg-preview.png" alt="Entertainment" class="max-h-full object-contain">
+                    </div>
+                    <span class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Smart Benefits</span>
+                    <h3 class="text-xl font-extrabold text-gray-900 mb-3">Entertainment Pass</h3>
+                    <p class="text-[15px] text-gray-600 leading-relaxed mb-8 flex-grow">
+                        Choose from Apple Music, Amazon Prime Video, or BT Sport. Stream your favorite content without using your data.
+                    </p>
+                    <button class="w-full border-2 border-black rounded-full py-2.5 font-bold text-sm hover:bg-black hover:text-white transition-colors">
+                        View Entertainment
+                    </button>
+                </div>
+
+                <!-- Card 3: Device Security -->
+                <div class="card-border rounded-[2rem] overflow-hidden flex flex-col p-6 pt-0">
+                    <div class="h-52 -mx-6 mb-6 flex items-center justify-center bg-gray-50 relative overflow-hidden">
+                        <div class="absolute inset-0 flex items-center justify-center opacity-20">
+                            <svg class="w-40 h-40 text-[#007c89]" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2L4.5 20.29l.71.71L12 18l6.79 3 .71-.71z"/></svg>
+                        </div>
+                        <div class="relative z-10 flex flex-col items-center">
+                            <div class="w-24 h-16 bg-gray-800 rounded-lg shadow-xl flex items-center justify-center border-b-4 border-[#007c89]">
+                                <div class="w-2 h-2 bg-[#007c89] rounded-full animate-pulse"></div>
+                            </div>
+                            <div class="absolute -inset-8 border-2 border-[#007c89] rounded-full opacity-40 animate-spin-slow"></div>
+                        </div>
+                    </div>
+                    <span class="text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Device Protection</span>
+                    <h3 class="text-xl font-extrabold text-gray-900 mb-3">Mobile Security</h3>
+                    <p class="text-[15px] text-gray-600 leading-relaxed mb-8 flex-grow">
+                        Protect your device with anti-virus, secure VPN, and identity monitoring. Keep your mobile life safe and secure.
+                    </p>
+                    <button class="w-full border-2 border-black rounded-full py-2.5 font-bold text-sm hover:bg-black hover:text-white transition-colors">
+                        Explore Security
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab Content: Data Roaming -->
+        <div class="tab-content hidden" id="data-roaming-content">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Featured Hero Card -->
+                <div class="lg:col-span-2 bg-gradient-to-br from-[#007c89] to-[#005d66] rounded-3xl overflow-hidden shadow-2xl">
+                    <div class="grid grid-cols-1 lg:grid-cols-2">
+                        <div class="relative h-80 lg:h-auto">
+                            <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?w=800&q=80" alt="International Roaming" class="w-full h-full object-cover">
+                            <div class="absolute top-6 left-6 bg-[#dcf300] text-black px-6 py-3 rounded-full font-black text-sm uppercase shadow-lg">
+                                <i class="fa-solid fa-globe mr-2"></i>50+ Countries
+                            </div>
+                        </div>
+                        <div class="p-12 flex flex-col justify-center text-white">
+                            <h3 class="text-4xl font-black mb-6 uppercase italic">Stay Connected Worldwide</h3>
+                            <p class="text-white/90 text-lg mb-8 leading-relaxed">Roam like you're at home in over 50 destinations with inclusive data roaming on EE</p>
+                            <a href="tel:+000000" class="inline-block bg-white text-[#007c89] px-10 py-4 rounded-full font-black uppercase hover:bg-[#dcf300] hover:text-black transition-all w-fit">Call to Learn More</a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Roaming Feature Cards -->
+                <div class="bg-white rounded-3xl p-8 shadow-lg border border-gray-100">
+                    <div class="w-16 h-16 bg-[#dcf300] rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-plane-departure text-3xl text-black"></i>
+                    </div>
+                    <h4 class="text-2xl font-black text-gray-900 mb-4 uppercase">Roam Abroad</h4>
+                    <p class="text-gray-600 leading-relaxed mb-6">Use your UK allowance in 50+ destinations including Europe, USA, Canada, Australia & more at no extra cost.</p>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-[#007c89]"></i> Europe included</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-[#007c89]"></i> USA, Canada, Australia</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-[#007c89]"></i> No extra charges</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white rounded-3xl p-8 shadow-lg border border-gray-100">
+                    <div class="w-16 h-16 bg-[#007c89] rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-earth-americas text-3xl text-white"></i>
+                    </div>
+                    <h4 class="text-2xl font-black text-gray-900 mb-4 uppercase">Roam Further</h4>
+                    <p class="text-gray-600 leading-relaxed mb-6">Travel to even more countries with our Roam Further add-on. Stay connected in Asia, Middle East & beyond.</p>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-[#007c89]"></i> 120+ destinations</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-[#007c89]"></i> £5 per day</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-[#007c89]"></i> Use your allowance</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white rounded-3xl p-8 shadow-lg border border-gray-100">
+                    <div class="w-16 h-16 bg-gray-900 rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-passport text-3xl text-[#dcf300]"></i>
+                    </div>
+                    <h4 class="text-2xl font-black text-gray-900 mb-4 uppercase">Data Passport</h4>
+                    <p class="text-gray-600 leading-relaxed mb-6">Pay-as-you-go daily passes for flexible roaming. Only pay for the days you use data abroad.</p>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-[#007c89]"></i> No monthly commitment</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-[#007c89]"></i> Pay per day used</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-[#007c89]"></i> Flexible option</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white rounded-3xl p-8 shadow-lg border border-gray-100">
+                    <div class="w-16 h-16 bg-[#dcf300] rounded-2xl flex items-center justify-center mb-6">
+                        <i class="fa-solid fa-ship text-3xl text-black"></i>
+                    </div>
+                    <h4 class="text-2xl font-black text-gray-900 mb-4 uppercase">Cruise & Flight</h4>
+                    <p class="text-gray-600 leading-relaxed mb-6">Stay connected on cruise ships and flights. Special rates apply for at-sea and in-flight connectivity.</p>
+                    <ul class="space-y-3 text-gray-700">
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-[#007c89]"></i> Cruise ship coverage</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-[#007c89]"></i> In-flight Wi-Fi</li>
+                        <li class="flex items-center gap-3"><i class="fa-solid fa-check text-[#007c89]"></i> Special rates</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Tab Content: Entertainment -->
+        <div class="tab-content hidden" id="entertainment-content">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Apple Music -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all hover:-translate-y-2 group border border-gray-100">
+                    <div class="relative h-56 bg-gradient-to-br from-purple-600 to-pink-600 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?w=600&q=80" alt="Apple Music" class="w-full h-full object-cover opacity-50 group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fa-solid fa-music text-white text-6xl"></i>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h4 class="text-2xl font-black text-gray-900 mb-4 uppercase">Apple Music</h4>
+                        <p class="text-gray-600 mb-6 leading-relaxed">6 months free Apple Music with selected plans. 100 million songs ad-free.</p>
+                        <button class="w-full border-2 border-black rounded-full py-2.5 font-bold text-sm hover:bg-black hover:text-white transition-colors">Learn More</button>
+                    </div>
+                </div>
+
+                <!-- Xbox Game Pass -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all hover:-translate-y-2 group border border-gray-100">
+                    <div class="relative h-56 bg-gradient-to-br from-green-600 to-emerald-600 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=600&q=80" alt="Xbox Gaming" class="w-full h-full object-cover opacity-50 group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fa-solid fa-gamepad text-white text-6xl"></i>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h4 class="text-2xl font-black text-gray-900 mb-4 uppercase">Xbox Game Pass</h4>
+                        <p class="text-gray-600 mb-6 leading-relaxed">Get 6 months of Xbox Game Pass Ultimate. Play 100+ games on console, PC & cloud.</p>
+                        <button class="w-full border-2 border-black rounded-full py-2.5 font-bold text-sm hover:bg-black hover:text-white transition-colors">Learn More</button>
+                    </div>
+                </div>
+
+                <!-- BT Sport -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all hover:-translate-y-2 group border border-gray-100">
+                    <div class="relative h-56 bg-gradient-to-br from-blue-600 to-indigo-700 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1431324155629-1a6deb1dec8d?w=600&q=80" alt="BT Sport" class="w-full h-full object-cover opacity-50 group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fa-solid fa-futbol text-white text-6xl"></i>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h4 class="text-2xl font-black text-gray-900 mb-4 uppercase">BT Sport</h4>
+                        <p class="text-gray-600 mb-6 leading-relaxed">Watch live sports including Premier League, Champions League & more on the go.</p>
+                        <button class="w-full border-2 border-black rounded-full py-2.5 font-bold text-sm hover:bg-black hover:text-white transition-colors">Learn More</button>
+                    </div>
+                </div>
+
+                <!-- Netflix -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all hover:-translate-y-2 group border border-gray-100">
+                    <div class="relative h-56 bg-gradient-to-br from-red-600 to-red-700 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?w=600&q=80" alt="Netflix" class="w-full h-full object-cover opacity-50 group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fa-solid fa-tv text-white text-6xl"></i>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h4 class="text-2xl font-black text-gray-900 mb-4 uppercase">Netflix</h4>
+                        <p class="text-gray-600 mb-6 leading-relaxed">Stream unlimited movies and TV shows. Add Netflix to your EE plan from just £6.99/mo.</p>
+                        <button class="w-full border-2 border-black rounded-full py-2.5 font-bold text-sm hover:bg-black hover:text-white transition-colors">Learn More</button>
+                    </div>
+                </div>
+
+                <!-- Amazon Prime Video -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all hover:-translate-y-2 group border border-gray-100">
+                    <div class="relative h-56 bg-gradient-to-br from-cyan-600 to-blue-600 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1574267432644-f71edd0ad740?w=600&q=80" alt="Prime Video" class="w-full h-full object-cover opacity-50 group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fa-solid fa-film text-white text-6xl"></i>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h4 class="text-2xl font-black text-gray-900 mb-4 uppercase">Prime Video</h4>
+                        <p class="text-gray-600 mb-6 leading-relaxed">Watch award-winning originals, movies & series. Includes Prime delivery benefits too.</p>
+                        <button class="w-full border-2 border-black rounded-full py-2.5 font-bold text-sm hover:bg-black hover:text-white transition-colors">Learn More</button>
+                    </div>
+                </div>
+
+                <!-- Smart Benefits -->
+                <div class="bg-white rounded-3xl overflow-hidden shadow-lg hover:shadow-2xl transition-all hover:-translate-y-2 group border border-gray-100">
+                    <div class="relative h-56 bg-gradient-to-br from-yellow-500 to-orange-600 overflow-hidden">
+                        <img src="https://images.unsplash.com/photo-1556656793-08538906a9f8?w=600&q=80" alt="Smart Benefits" class="w-full h-full object-cover opacity-50 group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <i class="fa-solid fa-gift text-white text-6xl"></i>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h4 class="text-2xl font-black text-gray-900 mb-4 uppercase">Smart Benefits</h4>
+                        <p class="text-gray-600 mb-6 leading-relaxed">Choose your favorites every month. Swap between entertainment add-ons whenever you like.</p>
+                        <button class="w-full border-2 border-black rounded-full py-2.5 font-bold text-sm hover:bg-black hover:text-white transition-colors">Learn More</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Entertainment CTA -->
+            <div class="mt-12 bg-gradient-to-br from-[#007c89] to-[#005d66] rounded-3xl p-12 text-center text-white">
+                <h3 class="text-3xl md:text-4xl font-black mb-4 uppercase italic">All Your Entertainment in One Place</h3>
+                <p class="text-white/90 text-lg mb-8 max-w-2xl mx-auto">Manage all your subscriptions from the My EE app. Change, pause or upgrade anytime.</p>
+                <a href="tel:+000000" class="inline-block bg-[#dcf300] text-black px-12 py-5 rounded-full font-black uppercase hover:bg-white transition-all">Call to Get Started</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW GRADIENT FOOTER WITH NEWS SELECTOR -->
+    <footer class="bg-gradient-to-br from-[#00A19C] via-[#007B78] to-[#111111] text-white pt-24 pb-12 px-6">
+        <div class="max-w-7xl mx-auto">
+            
+            <!-- CTA SECTION - SWITCH TO EE BROADBAND -->
+            <div class="bg-white/10 backdrop-blur-md p-8 md:p-12 rounded-[2rem] border border-white/10 mb-20 flex flex-col lg:flex-row items-center justify-between gap-8">
+                <div class="text-center lg:text-left flex-1">
+                    <h3 class="text-4xl md:text-5xl font-black italic uppercase mb-4 leading-tight">SWITCH TO EE SIM ONLY</h3>
+                    <p class="text-teal-50 opacity-90 text-lg">More people are choosing EE. Join the UK's best network with flexible 30-day rolling contracts and unlimited data options.</p>
+                </div>
+                <div class="flex flex-col sm:flex-row w-full lg:w-auto gap-4">
+                    <a href="tel:+000000" class="bg-white text-[#00A19C] px-10 py-5 rounded-full font-black uppercase hover:bg-yellow-300 hover:text-black transition text-center">Call Now</a>
+                    <a href="Broadband.html" class="bg-transparent border-2 border-white text-white px-10 py-5 rounded-full font-black uppercase hover:bg-white hover:text-[#00A19C] transition text-center">Explore SIM Deals</a>
+                </div>
+            </div>
+
+            <!-- FOOTER LINKS GRID -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-12 mb-20">
+                <!-- LOGO & ABOUT -->
+                <div class="lg:col-span-2">
+                    <div class="ee-logo-circle w-14 h-14 flex flex-col items-center justify-center mb-8 shadow-xl">
+                        <span class="text-xs font-black">E</span>
+                        <span class="text-xs font-black">E</span>
+                    </div>
+                    <p class="text-teal-50 leading-relaxed max-w-xs opacity-70">
+                        We are the UK’s best network, providing award-winning mobile and broadband services across the country.
+                    </p>
+                </div>
+
+                <!-- Column 1 -->
+                <div>
+                    <h4 class="font-black text-lg mb-8 uppercase tracking-widest text-yellow-300">Help</h4>
+                    <ul class="space-y-4 opacity-80 font-medium">
+                        <li><a href="index.html" class="hover:text-yellow-300 transition">Home</a></li>
+                        <li><a href="About.html" class="hover:text-yellow-300 transition">About Us</a></li>
+                        <li><a href="Mobile.html" class="hover:text-yellow-300 transition">Mobile</a></li>
+                        <li><a href="Broadband.html" class="hover:text-yellow-300 transition">SIM Only</a></li>
+                        <li><a href="Contact.html" class="hover:text-yellow-300 transition">Contact Us</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Us -->
+                <div>
+                    <h4 class="font-black text-lg mb-8 uppercase tracking-widest text-yellow-300">Contact</h4>
+                    <a href="tel:+000000" class="inline-block bg-yellow-300 text-black px-6 py-3 rounded-full font-black hover:bg-white transition">Call Now</a>
+                </div>
+            </div>
+
+            <!-- COPYRIGHT -->
+            <div class="pt-8 border-t border-white/10 flex flex-col md:flex-row justify-between items-center text-teal-50 text-sm gap-6 opacity-60">
+                <p>&copy; 2026 Growlatics. Inspired by EE branding.</p>
+                <div class="flex space-x-8">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms & Conditions</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const menuToggle = document.getElementById('menu-toggle');
+        const closeMenu = document.getElementById('close-menu');
+        const drawer = document.getElementById('mobile-drawer');
+
+        menuToggle.addEventListener('click', () => {
+            drawer.classList.add('active');
+        });
+
+        closeMenu.addEventListener('click', () => {
+            drawer.classList.remove('active');
+        });
+
+        // Tab Switching Logic
+        const tabButtons = document.querySelectorAll('.tab-btn');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabButtons.forEach(button => {
+            button.addEventListener('click', () => {
+                const targetTab = button.getAttribute('data-tab');
+                
+                // Remove active class from all buttons
+                tabButtons.forEach(btn => {
+                    btn.classList.remove('active');
+                    btn.classList.add('text-gray-500');
+                    btn.classList.remove('border-black');
+                    btn.classList.add('border-transparent');
+                });
+                
+                // Remove active class from all contents
+                tabContents.forEach(content => {
+                    content.classList.remove('active');
+                });
+                
+                // Add active class to clicked button
+                button.classList.add('active');
+                button.classList.remove('text-gray-500');
+                button.classList.add('border-black');
+                button.classList.remove('border-transparent');
+                
+                // Show corresponding content
+                document.getElementById(`${targetTab}-content`).classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
